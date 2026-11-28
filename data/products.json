@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-11-28T10:40:25+09:00",
+ "generated_at": "2026-11-29T08:00:29+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "2ccee66",
-   "date": "2026-11-27T22:12:04Z"
+   "commit": "af7b161",
+   "date": "2026-11-28T22:09:05Z"
   },
   "fastfood-pochi": {
-   "commit": "728c7a8",
-   "date": "2026-11-28T00:56:11Z"
+   "commit": "2ccacaa",
+   "date": "2026-11-28T22:42:31Z"
   },
   "cupmen-pochi": {
-   "commit": "9867c8a",
-   "date": "2026-11-27T22:28:34Z"
+   "commit": "97356ef",
+   "date": "2026-11-28T22:28:30Z"
   },
   "cafe-pochi": {
-   "commit": "1f2e370",
-   "date": "2026-11-27T22:16:29Z"
+   "commit": "f27e8b4",
+   "date": "2026-11-28T22:21:53Z"
   },
   "sushi-pochi": {
-   "commit": "1ca0d86",
-   "date": "2026-11-27T22:11:04Z"
+   "commit": "a8db781",
+   "date": "2026-11-28T22:18:46Z"
   },
   "famires-pochi": {
-   "commit": "d767443",
-   "date": "2026-11-27T22:16:33Z"
+   "commit": "f4fea6f",
+   "date": "2026-11-28T22:30:16Z"
   }
  },
  "stats": {
@@ -35,7 +35,7 @@
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
-   "total": 1785,
+   "total": 1898,
    "dated": 183
   },
   "cupmen": {
@@ -45,8 +45,8 @@
   },
   "cafe": {
    "site_name": "カフェポチ",
-   "total": 84,
-   "dated": 27
+   "total": 107,
+   "dated": 30
   },
   "sushi": {
    "site_name": "回転寿司ポチ",
@@ -39683,6 +39683,66 @@
    "review_title": null
   },
   {
+   "site": "cafe",
+   "site_name": "カフェポチ",
+   "site_url": "https://cafe.netaful.jp",
+   "chain": "saintmarc",
+   "chain_name": "サンマルクカフェ",
+   "product_id": "6233",
+   "name": "クラムチャウダー",
+   "category": "ドリンク",
+   "price": 520,
+   "price_max": 580,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-26",
+   "url": "https://cafe.netaful.jp/items/saintmarc-6233.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cafe",
+   "site_name": "カフェポチ",
+   "site_url": "https://cafe.netaful.jp",
+   "chain": "saintmarc",
+   "chain_name": "サンマルクカフェ",
+   "product_id": "7876",
+   "name": "サンマルクホットサンド 韓国風プルコギ",
+   "category": "ホットサンド",
+   "price": 620,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-26",
+   "url": "https://cafe.netaful.jp/items/saintmarc-7876.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cafe",
+   "site_name": "カフェポチ",
+   "site_url": "https://cafe.netaful.jp",
+   "chain": "saintmarc",
+   "chain_name": "サンマルクカフェ",
+   "product_id": "7869",
+   "name": "プレミアムチョコクロ ホワイトスノー",
+   "category": "ベーカリー",
+   "price": 360,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-26",
+   "url": "https://cafe.netaful.jp/items/saintmarc-7869.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
    "site": "fastfood",
    "site_name": "ファストフードポチ",
    "site_url": "https://fastfood.netaful.jp",
@@ -39699,8 +39759,8 @@
    "region_text": null,
    "launch_date": "2026-11-26",
    "url": "https://fastfood.netaful.jp/items/yoshinoya-set-gyusundubuchige-nabe-zen.html",
-   "review_url": null,
-   "review_title": null
+   "review_url": "https://netaful.jp/fast-food/0216366.html",
+   "review_title": "【吉野家】「牛スンドゥブチゲ鍋膳」819gのボリューム！あさり8個入りのうま辛鍋はスープが絶品だった"
   },
   {
    "site": "fastfood",
