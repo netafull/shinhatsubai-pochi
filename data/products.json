@@ -1,47 +1,47 @@
 {
- "generated_at": "2026-11-29T08:00:29+09:00",
+ "generated_at": "2026-11-30T08:00:28+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "af7b161",
-   "date": "2026-11-28T22:09:05Z"
+   "commit": "73f54aa",
+   "date": "2026-11-29T22:01:22Z"
   },
   "fastfood-pochi": {
-   "commit": "2ccacaa",
-   "date": "2026-11-28T22:42:31Z"
+   "commit": "2d986d7",
+   "date": "2026-11-29T22:42:39Z"
   },
   "cupmen-pochi": {
-   "commit": "97356ef",
-   "date": "2026-11-28T22:28:30Z"
+   "commit": "e49f965",
+   "date": "2026-11-29T22:20:51Z"
   },
   "cafe-pochi": {
-   "commit": "f27e8b4",
-   "date": "2026-11-28T22:21:53Z"
+   "commit": "2b0cfff",
+   "date": "2026-11-29T22:07:28Z"
   },
   "sushi-pochi": {
-   "commit": "a8db781",
-   "date": "2026-11-28T22:18:46Z"
+   "commit": "ea59592",
+   "date": "2026-11-29T22:10:53Z"
   },
   "famires-pochi": {
-   "commit": "f4fea6f",
-   "date": "2026-11-28T22:30:16Z"
+   "commit": "8cd129e",
+   "date": "2026-11-30T07:38:58+09:00"
   }
  },
  "stats": {
   "conbini": {
    "site_name": "コンビニポチ",
-   "total": 1738,
-   "dated": 1677
+   "total": 1742,
+   "dated": 1681
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
    "total": 1898,
-   "dated": 183
+   "dated": 186
   },
   "cupmen": {
    "site_name": "カップ麺ポチ",
-   "total": 60,
-   "dated": 50
+   "total": 63,
+   "dated": 53
   },
   "cafe": {
    "site_name": "カフェポチ",
@@ -55,12 +55,12 @@
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 85,
+   "total": 120,
    "dated": 47
   }
  },
  "date_min": "2026-05-20",
- "date_max": "2026-12-02",
+ "date_max": "2026-12-03",
  "products": [
   {
    "site": "fastfood",
@@ -35799,8 +35799,8 @@
    "region_text": null,
    "launch_date": "2026-11-23",
    "url": "https://conbini.netaful.jp/items/lawson-1534482.html",
-   "review_url": null,
-   "review_title": null
+   "review_url": "https://netaful.jp/lawson/0214837.html",
+   "review_title": "【ローソン】「盛りすぎ！1日分の野菜ちゃんぽん」599円！野菜50%増量で8種の具材がもりもり"
   },
   {
    "site": "conbini",
@@ -39008,6 +39008,26 @@
    "site_url": "https://conbini.netaful.jp",
    "chain": "seven",
    "chain_name": "セブンイレブン",
+   "product_id": "054171",
+   "name": "スクランブルエッグ＆ハムレタス",
+   "category": null,
+   "price": 213.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "ふわふわ食感のスクランブルエッグにハムとレタスを組み合わせたサンドイッチです。",
+   "region_text": "新潟県、北陸",
+   "launch_date": "2026-11-25",
+   "url": "https://conbini.netaful.jp/items/seven-054171.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
    "product_id": "054143",
    "name": "メンチカツサンド",
    "category": null,
@@ -39488,6 +39508,46 @@
    "site_url": "https://fastfood.netaful.jp",
    "chain": "sukiya",
    "chain_name": "すき家",
+   "product_id": "side-7009700",
+   "name": "白髪ねぎ",
+   "category": "おかず",
+   "price": 210,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込・店内の価格。店舗により価格・取り扱いが異なる場合があります。",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-25",
+   "url": "https://fastfood.netaful.jp/items/sukiya-side-7009700.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "sukiya",
+   "chain_name": "すき家",
+   "product_id": "side-7011100",
+   "name": "白髪ねぎとん汁みそらーめん",
+   "category": "おかず",
+   "price": 500,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込・店内の価格。店舗により価格・取り扱いが異なる場合があります。",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-25",
+   "url": "https://fastfood.netaful.jp/items/sukiya-side-7011100.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "sukiya",
+   "chain_name": "すき家",
    "product_id": "gyudon-115700",
    "name": "白髪ねぎ牛丼",
    "category": "牛丼",
@@ -39499,6 +39559,26 @@
    "region_text": null,
    "launch_date": "2026-11-25",
    "url": "https://fastfood.netaful.jp/items/sukiya-gyudon-115700.html",
+   "review_url": "https://netaful.jp/fast-food/0214756.html",
+   "review_title": "【すき家】「食べラー白髪ねぎ牛丼」並盛690円！ザクザク食べるラー油とシャキシャキ白髪ねぎの旨辛牛丼"
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "sukiya",
+   "chain_name": "すき家",
+   "product_id": "side-7011200",
+   "name": "食べラー白髪ねぎ",
+   "category": "おかず",
+   "price": 210,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込・店内の価格。店舗により価格・取り扱いが異なる場合があります。",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-25",
+   "url": "https://fastfood.netaful.jp/items/sukiya-side-7011200.html",
    "review_url": "https://netaful.jp/fast-food/0214756.html",
    "review_title": "【すき家】「食べラー白髪ねぎ牛丼」並盛690円！ザクザク食べるラー油とシャキシャキ白髪ねぎの旨辛牛丼"
   },
@@ -40239,6 +40319,26 @@
    "region_text": null,
    "launch_date": "2026-11-27",
    "url": "https://fastfood.netaful.jp/items/hidakaya-801.html",
+   "review_url": "https://netaful.jp/ramen/0216449.html",
+   "review_title": "【日高屋】「チゲ味噌ラーメン 2026-2027」は麺と味噌が変わってさらに美味しくなっていた！"
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seicomart",
+   "chain_name": "セイコーマート",
+   "product_id": "20261130_01",
+   "name": "キャラメルクリームパン",
+   "category": null,
+   "price": 149.04,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "華やかな香り広がるほんのりビターなキャラメルクリーム",
+   "region_text": "北海道、茨城県・埼玉県",
+   "launch_date": "2026-11-28",
+   "url": "https://conbini.netaful.jp/items/seicomart-20261130_01.html",
    "review_url": null,
    "review_title": null
   },
@@ -40279,6 +40379,66 @@
    "region_text": "「BE:FIRST」コラボ",
    "launch_date": "2026-11-30",
    "url": "https://conbini.netaful.jp/items/familymart-1130119.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cupmen",
+   "site_name": "カップ麺ポチ",
+   "site_url": "https://cupmen.netaful.jp",
+   "chain": "acecook",
+   "chain_name": "エースコック",
+   "product_id": "003465",
+   "name": "まるごと鮭の旨み 鮭醤味噌ラーメン",
+   "category": null,
+   "price": 298,
+   "price_max": null,
+   "price_tax": "excl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-30",
+   "url": "https://cupmen.netaful.jp/items/acecook-003465.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cupmen",
+   "site_name": "カップ麺ポチ",
+   "site_url": "https://cupmen.netaful.jp",
+   "chain": "myojo",
+   "chain_name": "明星食品",
+   "product_id": "14053",
+   "name": "明星 チャルメラカップ 笑点 ふぐだし塩ラーメン",
+   "category": null,
+   "price": 252,
+   "price_max": null,
+   "price_tax": "excl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-30",
+   "url": "https://cupmen.netaful.jp/items/myojo-14053.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cupmen",
+   "site_name": "カップ麺ポチ",
+   "site_url": "https://cupmen.netaful.jp",
+   "chain": "myojo",
+   "chain_name": "明星食品",
+   "product_id": "14052",
+   "name": "明星 チャルメラカップ 笑点 鯛だし醤油ラーメン",
+   "category": null,
+   "price": 252,
+   "price_max": null,
+   "price_tax": "excl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-11-30",
+   "url": "https://cupmen.netaful.jp/items/myojo-14052.html",
    "review_url": null,
    "review_title": null
   },
@@ -41459,6 +41619,26 @@
    "region_text": "※熱量は参照値となります。※沖縄地域のローソン、ナチュラルローソンではお取り扱いしておりません。",
    "launch_date": "2026-12-01",
    "url": "https://conbini.netaful.jp/items/lawson-1535017.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seicomart",
+   "chain_name": "セイコーマート",
+   "product_id": "20261130_11",
+   "name": "しょうが焼き弁当",
+   "category": null,
+   "price": 753.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "しょうががやみつき！特製タレを絡めたジューシーなお肉！",
+   "region_text": "北海道、茨城県・埼玉県",
+   "launch_date": "2026-12-01",
+   "url": "https://conbini.netaful.jp/items/seicomart-20261130_11.html",
    "review_url": null,
    "review_title": null
   },
@@ -42719,6 +42899,26 @@
    "region_text": "沖縄",
    "launch_date": "2026-12-02",
    "url": "https://conbini.netaful.jp/items/seven-092123.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seicomart",
+   "chain_name": "セイコーマート",
+   "product_id": "20261130_02",
+   "name": "道産かぼちゃのあんこのせ",
+   "category": null,
+   "price": 159.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "ほくほくしたかぼちゃを、十勝産小豆のやわらかな甘みの餡とおいしく！",
+   "region_text": "北海道、茨城県・埼玉県",
+   "launch_date": "2026-12-03",
+   "url": "https://conbini.netaful.jp/items/seicomart-20261130_02.html",
    "review_url": null,
    "review_title": null
   }
