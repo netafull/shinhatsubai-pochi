@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-02T08:00:31+09:00",
+ "generated_at": "2026-12-03T08:00:34+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "007af49",
-   "date": "2026-12-01T22:01:47Z"
+   "commit": "7c375b1",
+   "date": "2026-12-02T22:01:07Z"
   },
   "fastfood-pochi": {
-   "commit": "1f7c298",
-   "date": "2026-12-01T22:42:52Z"
+   "commit": "462db19",
+   "date": "2026-12-02T22:43:35Z"
   },
   "cupmen-pochi": {
-   "commit": "6706508",
-   "date": "2026-12-01T22:28:42Z"
+   "commit": "05b6487",
+   "date": "2026-12-02T22:20:47Z"
   },
   "cafe-pochi": {
-   "commit": "df2c29f",
-   "date": "2026-12-01T22:08:14Z"
+   "commit": "faa2e1a",
+   "date": "2026-12-02T22:08:17Z"
   },
   "sushi-pochi": {
-   "commit": "08ae0a0",
-   "date": "2026-12-01T22:11:33Z"
+   "commit": "bffbb46",
+   "date": "2026-12-02T22:11:24Z"
   },
   "famires-pochi": {
-   "commit": "1594991",
-   "date": "2026-12-01T22:18:44Z"
+   "commit": "a747704",
+   "date": "2026-12-02T22:18:44Z"
   }
  },
  "stats": {
@@ -35,8 +35,8 @@
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
-   "total": 1936,
-   "dated": 195
+   "total": 1949,
+   "dated": 205
   },
   "cupmen": {
    "site_name": "カップ麺ポチ",
@@ -45,7 +45,7 @@
   },
   "cafe": {
    "site_name": "カフェポチ",
-   "total": 112,
+   "total": 120,
    "dated": 32
   },
   "sushi": {
@@ -55,7 +55,7 @@
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 340,
+   "total": 450,
    "dated": 50
   }
  },
@@ -39459,8 +39459,8 @@
    "region_text": null,
    "launch_date": "2026-11-25",
    "url": "https://fastfood.netaful.jp/items/mcdonalds-6500.html",
-   "review_url": null,
-   "review_title": null
+   "review_url": "https://netaful.jp/mcdonalds/0216746.html",
+   "review_title": "【マクドナルド】「グラコロ」10年ぶりにバンズがリニューアルした冬の定番を食べた"
   },
   {
    "site": "fastfood",
@@ -39859,6 +39859,26 @@
    "region_text": null,
    "launch_date": "2026-11-26",
    "url": "https://fastfood.netaful.jp/items/yoshinoya-gentei-gyusundubuchige-nabe-single.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "zetteria",
+   "chain_name": "ゼッテリア",
+   "product_id": "side25",
+   "name": "北海道産ごちそうポテト北海こがね",
+   "category": "フェア サイド",
+   "price": 390,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。公式サイトの一覧に表示された価格。",
+   "description": "じゃがいも本来の素朴な味わいとなめらかでほくほくとした食感が特長の、フレンチフライポテトに最適な品種といわれている北海道産\"北海こがね\"を使用した商品です。",
+   "region_text": null,
+   "launch_date": "2026-11-26",
+   "url": "https://fastfood.netaful.jp/items/zetteria-side25.html",
    "review_url": null,
    "review_title": null
   },
@@ -44546,6 +44566,86 @@
    "site": "fastfood",
    "site_name": "ファストフードポチ",
    "site_url": "https://fastfood.netaful.jp",
+   "chain": "matsunoya",
+   "chain_name": "松のや",
+   "product_id": "teishoku-tei_ikura_salmonrare_hp",
+   "name": "いくらのせサーモンレアかつ定食",
+   "category": "定食",
+   "price": 1590,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。店舗により価格・取り扱いが異なる場合があります。",
+   "description": "絶妙なレア加減のサーモンかつに、濃厚ないくらをたっぷりトッピング！レモンマヨネーズでさっぱり味変も楽しめる、新感覚の海鮮かつ。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/matsunoya-teishoku-tei_ikura_salmonrare_hp.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "matsunoya",
+   "chain_name": "松のや",
+   "product_id": "moriawase-mori_salmonrare_yumenodaichi_rosu_hp",
+   "name": "サーモンレアかつ＆“国産ゆめの大地”ロースかつ定食",
+   "category": "盛合せ",
+   "price": 1490,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。店舗により価格・取り扱いが異なる場合があります。",
+   "description": "絶妙なレア加減のサーモンかつに、濃厚ないくらをたっぷりトッピング！レモンマヨネーズでさっぱり味変も楽しめる、新感覚の海鮮かつ。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/matsunoya-moriawase-mori_salmonrare_yumenodaichi_rosu_hp.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "matsunoya",
+   "chain_name": "松のや",
+   "product_id": "moriawase-mori_salmonrare_rosu_hp",
+   "name": "サーモンレアかつ＆ロースかつ定食",
+   "category": "盛合せ",
+   "price": 1190,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。店舗により価格・取り扱いが異なる場合があります。",
+   "description": "絶妙なレア加減のサーモンかつに、濃厚ないくらをたっぷりトッピング！レモンマヨネーズでさっぱり味変も楽しめる、新感覚の海鮮かつ。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/matsunoya-moriawase-mori_salmonrare_rosu_hp.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "matsunoya",
+   "chain_name": "松のや",
+   "product_id": "souzai-souzai_salmonrare_hp",
+   "name": "単品サーモンレアかつ",
+   "category": "惣菜",
+   "price": 590,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。店舗により価格・取り扱いが異なる場合があります。",
+   "description": "絶妙なレア加減のサーモンかつに、濃厚ないくらをたっぷりトッピング！レモンマヨネーズでさっぱり味変も楽しめる、新感覚の海鮮かつ。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/matsunoya-souzai-souzai_salmonrare_hp.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
    "chain": "mcdonalds",
    "chain_name": "マクドナルド",
    "product_id": "2510",
@@ -44719,6 +44819,106 @@
    "region_text": null,
    "launch_date": "2026-12-02",
    "url": "https://fastfood.netaful.jp/items/yayoiken-936.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "zetteria",
+   "chain_name": "ゼッテリア",
+   "product_id": "burger020098",
+   "name": "とろタマローストビーフバーガー",
+   "category": "フェア バーガー",
+   "price": 690,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。公式サイトの一覧に表示された価格。",
+   "description": "牛肉の旨みが詰まったしっとり柔らかなローストビーフをパティと重ね、山わさびが効いたてりやきソースやサワークリーム風ソース、レタス、半熟風たまごなどとともに、ふっくらなめらかな食感のバンズで挟んだ商品…",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/zetteria-burger020098.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "zetteria",
+   "chain_name": "ゼッテリア",
+   "product_id": "burger020100",
+   "name": "キング3倍盛りローストビーフバーガー",
+   "category": "フェア バーガー",
+   "price": 980,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。公式サイトの一覧に表示された価格。",
+   "description": "「ローストビーフバーガー」のローストビーフを約３倍に増量。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/zetteria-burger020100.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "zetteria",
+   "chain_name": "ゼッテリア",
+   "product_id": "burger020101",
+   "name": "チェダーチーズローストビーフバーガー",
+   "category": "フェア バーガー",
+   "price": 640,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。公式サイトの一覧に表示された価格。",
+   "description": "ローストビーフをパティと重ね、山わさびが効いたてりやきソース、サワークリーム風ソース、チェダーチーズ、レタスなどとともにふっくらなめらかな食感のバンズで挟んだ商品です。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/zetteria-burger020101.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "zetteria",
+   "chain_name": "ゼッテリア",
+   "product_id": "burger020102",
+   "name": "ローストビーフバーガー",
+   "category": "フェア バーガー",
+   "price": 590,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。公式サイトの一覧に表示された価格。",
+   "description": "ローストビーフをパティと重ね、山わさびてりやきソースとサワークリーム風ソース、レタスなどとともに、ふっくらなめらかな食感のバンズで挟んだ商品です。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/zetteria-burger020102.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "zetteria",
+   "chain_name": "ゼッテリア",
+   "product_id": "burger020099",
+   "name": "辛旨ローストビーフバーガー",
+   "category": "フェア バーガー",
+   "price": 640,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。公式サイトの一覧に表示された価格。",
+   "description": "ローストビーフをパティと重ね、チポトレソースやサワークリーム風ソース、ハラペーニョスライス、レタスなどとともに、ふっくらなめらかな食感のバンズで挟んだ商品です。",
+   "region_text": null,
+   "launch_date": "2026-12-02",
+   "url": "https://fastfood.netaful.jp/items/zetteria-burger020099.html",
    "review_url": null,
    "review_title": null
   },
