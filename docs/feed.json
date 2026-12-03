@@ -3,7 +3,7 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-03T08:00:35+09:00",
+ "generated": "2026-12-04T08:00:33+09:00",
  "items": [
   {
    "id": "conbini:seicomart-20261130_02",
@@ -16,6 +16,32 @@
    "image_link": null,
    "source": "conbini",
    "source_name": "コンビニポチ",
+   "icon": null
+  },
+  {
+   "id": "fastfood:hanamaru-campaign_9231feb2b1",
+   "title": "温玉ごま担々（うどん）",
+   "url": "https://fastfood.netaful.jp/items/hanamaru-campaign_9231feb2b1.html",
+   "date": "2026-12-03",
+   "note": "¥790",
+   "brand": "はなまるうどん",
+   "image": null,
+   "image_link": null,
+   "source": "fastfood",
+   "source_name": "ファストフードポチ",
+   "icon": null
+  },
+  {
+   "id": "fastfood:hanamaru-campaign_63865ba49a",
+   "title": "濃厚ごま担々（うどん）",
+   "url": "https://fastfood.netaful.jp/items/hanamaru-campaign_63865ba49a.html",
+   "date": "2026-12-03",
+   "note": "¥690",
+   "brand": "はなまるうどん",
+   "image": null,
+   "image_link": null,
+   "source": "fastfood",
+   "source_name": "ファストフードポチ",
    "icon": null
   },
   {
@@ -622,32 +648,6 @@
    "url": "https://conbini.netaful.jp/items/dailyyamazaki-137759.html",
    "date": "2026-12-01",
    "note": "¥780",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bento.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137715",
-   "title": "チキン竜田揚げサンド(バジルマヨネーズ)",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137715.html",
-   "date": "2026-12-01",
-   "note": "¥298",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/sandwich.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137265",
-   "title": "チャーシュー高菜丼",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137265.html",
-   "date": "2026-12-01",
-   "note": "¥698",
    "brand": "デイリーヤマザキ",
    "image": null,
    "image_link": null,
