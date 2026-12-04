@@ -8,7 +8,7 @@
 
 ## データ源
 
-6リポジトリ（ローカルでは `~/Desktop/Claude/` 直下、CI では `sources/` 配下）を**読み取りのみ**で使います（このプロジェクトからは一切変更しません）。
+6リポジトリ（ローカルでは `~/Documents/Claude/Code/` 直下、CI では `sources/` 配下）を**読み取りのみ**で使います（このプロジェクトからは一切変更しません）。
 
 | サイト | リポジトリ | 商品総数 | 発売日あり |
 |---|---|---|---|
@@ -67,8 +67,8 @@ test_app.py             unittest（21件）
 ## ビルド方法
 
 ```bash
-cd ~/Desktop/Claude/shinhatsubai-pochi
-.venv/bin/python scripts/aggregate.py                 # データ集約（既定: 環境変数 POCHI_REPOS、なければ親ディレクトリ ~/Desktop/Claude）
+cd ~/Documents/Claude/Code/shinhatsubai-pochi
+.venv/bin/python scripts/aggregate.py                 # データ集約（既定: 環境変数 POCHI_REPOS、なければ親ディレクトリ ~/Documents/Claude/Code）
 .venv/bin/python scripts/aggregate.py --repos <dir>    # 取り込み元を明示するとき
 .venv/bin/python scripts/build_static.py               # 静的書き出し → docs/（基準日は日本時間のビルド日。GA4_ID があればGA4タグも出力）
 .venv/bin/python -m unittest test_app                  # テスト

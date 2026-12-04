@@ -4,7 +4,7 @@
 使い方:
   .venv/bin/python scripts/aggregate.py [--repos <リポジトリ群の親ディレクトリ>]
   （既定: 環境変数 POCHI_REPOS があればそれ、なければこのプロジェクトの親ディレクトリ。
-   ローカルでは ~/Desktop/Claude 直下に6リポジトリが並んでいる）
+   ローカルでは ~/Documents/Claude/Code 直下に6リポジトリが並んでいる）
 
 データ源（読み取りのみ。書き換えはしない）:
   conbini-pochi / fastfood-pochi / cupmen-pochi / cafe-pochi / sushi-pochi / famires-pochi の
