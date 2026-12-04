@@ -3,7 +3,7 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-04T08:00:33+09:00",
+ "generated": "2026-12-05T08:00:31+09:00",
  "items": [
   {
    "id": "conbini:seicomart-20261130_02",
@@ -550,110 +550,6 @@
    "source": "sushi",
    "source_name": "回転寿司ポチ",
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/sushi.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137744",
-   "title": "から揚げおむすび(ヤンニョムソース)",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137744.html",
-   "date": "2026-12-01",
-   "note": "¥299",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/onigiri.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137908",
-   "title": "しっとりカップケーキ(チョコ)",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137908.html",
-   "date": "2026-12-01",
-   "note": "¥150",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bread.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137923",
-   "title": "しっとりカップケーキ(プレーン)",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137923.html",
-   "date": "2026-12-01",
-   "note": "¥150",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bread.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137345",
-   "title": "たっぷりショコラホイップデニッシュ",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137345.html",
-   "date": "2026-12-01",
-   "note": "¥189",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bread.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137329",
-   "title": "たっぷりダブルクリームパン",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137329.html",
-   "date": "2026-12-01",
-   "note": "¥189",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bread.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137313",
-   "title": "ゴディバ監修濃厚ショコラ大福（アーモンドクリーム）",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137313.html",
-   "date": "2026-12-01",
-   "note": "¥220",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/sweets.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137863",
-   "title": "ゴーダチーズの発酵バターリュスティック",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137863.html",
-   "date": "2026-12-01",
-   "note": "¥248",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bread.svg"
-  },
-  {
-   "id": "conbini:dailyyamazaki-137759",
-   "title": "チキン南蛮弁当",
-   "url": "https://conbini.netaful.jp/items/dailyyamazaki-137759.html",
-   "date": "2026-12-01",
-   "note": "¥780",
-   "brand": "デイリーヤマザキ",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bento.svg"
   }
  ]
 }
