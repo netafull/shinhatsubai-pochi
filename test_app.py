@@ -641,5 +641,29 @@ class CategoryIconMappingTest(unittest.TestCase):
         self.assertIsNone(self._icon("fastfood", "おすすめ", "ガリマヨチキンバーガー"))  # 汎用カテゴリーは推定しない
 
 
+class CautionStripTest(unittest.TestCase):
+    """説明文の抜粋から、アレルゲン・製造設備の注意書き（※の文）を取り除く（2026-12-05 オーナー決定）。"""
+
+    def test_strips_allergen_caution(self):
+        import app as appmod
+        text = ("三元豚ロースとんかつにデミグラスソースをたっぷりとかけた丼です。"
+                "※ロースカツは、えびやかに、小麦・卵・乳成分を含む原料を使用した設備で生産しています。"
+                "※はちみつが含まれますので、1歳未満の乳児には、与えない様ご注意ください。")
+        self.assertEqual(appmod._excerpt(text), "三元豚ロースとんかつにデミグラスソースをたっぷりとかけた丼です。")
+
+    def test_keeps_other_notes(self):
+        import app as appmod
+        text = "国産小麦粉を使用したうどんです。※九州の販売はありません。"
+        self.assertEqual(appmod._excerpt(text), text)
+
+    def test_no_caution_in_rendered_pages(self):
+        import app as appmod
+        client = appmod.app.test_client()
+        for d in appmod.STORE.dates:
+            body = client.get("/date/%s/" % d).get_data(as_text=True)
+            self.assertNotIn("を含む原料を使用した設備", body, d)
+            self.assertNotIn("を含む製品も製造しています", body, d)
+
+
 if __name__ == "__main__":
     unittest.main()
