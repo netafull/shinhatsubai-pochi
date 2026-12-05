@@ -52,7 +52,7 @@ scripts/build_static.py Flask の test_client で全ルートを描画し docs/ 
 static/style.css        道の駅ポチの CSS を土台にアクセント色を変更＋固有の追加分
 static/assets/          ロゴ等（道の駅ポチから仮置き）
 docs/                   静的書き出しの出力（GitHub Pages 想定）
-test_app.py             unittest（21件）
+test_app.py             unittest
 .github/workflows/update.yml  更新ワークフロー（workflow_dispatch のみ）
 ```
 

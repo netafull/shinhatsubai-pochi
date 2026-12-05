@@ -1,6 +1,6 @@
 # 新発売ポチの更新ワークフロー。
-# Cloud Scheduler（ジョブ名 shinhatsubai-pochi-update、毎日10:00 JST）が workflow_dispatch で起動する。
-# 6つの食ポチの更新（7:00〜9:30）が終わった後に、データ集約→静的書き出し→docs/ の更新までを行う。
+# Cloud Scheduler（ジョブ名 shinhatsubai-pochi-update、毎日8:00 JST）が workflow_dispatch で起動する。
+# 6つの食ポチの更新（7:00〜7:45頃。いちばん遅いのはファストフードの7:30開始・約13分）が終わった後に、データ集約→静的書き出し→docs/ の更新までを行う。
 # schedule: を使わないのは意図的。GitHub の cron は負荷が高いと実行がスキップされるため。
 name: update
 
@@ -19,41 +19,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout this repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Checkout source repos
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: netafull/conbini-pochi
           path: sources/conbini-pochi
           fetch-depth: 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: netafull/fastfood-pochi
           path: sources/fastfood-pochi
           fetch-depth: 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: netafull/cupmen-pochi
           path: sources/cupmen-pochi
           fetch-depth: 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: netafull/cafe-pochi
           path: sources/cafe-pochi
           fetch-depth: 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: netafull/sushi-pochi
           path: sources/sushi-pochi
           fetch-depth: 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: netafull/famires-pochi
           path: sources/famires-pochi
           fetch-depth: 1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
           python-version: "3.12"
           cache: pip
@@ -62,6 +62,10 @@ jobs:
 
       - name: Aggregate
         run: python scripts/aggregate.py --repos sources
+
+      - name: Check GA4_ID
+        if: ${{ vars.GA4_ID == '' }}
+        run: echo "::warning::GA4_ID（Actions の変数）が空です。計測タグなしで docs/ が作られます。"
 
       - name: Build static site
         run: python scripts/build_static.py
