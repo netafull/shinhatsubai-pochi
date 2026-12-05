@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-05T16:24:22+09:00",
+ "generated_at": "2026-12-06T08:00:29+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "8f28428",
-   "date": "2026-12-05T16:09:52+09:00"
+   "commit": "65af7d6",
+   "date": "2026-12-05T22:01:09Z"
   },
   "fastfood-pochi": {
-   "commit": "3930396",
-   "date": "2026-12-04T22:42:17Z"
+   "commit": "ec8a251",
+   "date": "2026-12-05T22:46:14Z"
   },
   "cupmen-pochi": {
-   "commit": "24daaf4",
-   "date": "2026-12-05T16:09:49+09:00"
+   "commit": "f669042",
+   "date": "2026-12-05T22:20:58Z"
   },
   "cafe-pochi": {
-   "commit": "f2c0c34",
-   "date": "2026-12-05T16:09:46+09:00"
+   "commit": "cd28f1e",
+   "date": "2026-12-05T22:07:21Z"
   },
   "sushi-pochi": {
-   "commit": "45f6512",
-   "date": "2026-12-05T16:09:42+09:00"
+   "commit": "223bd2a",
+   "date": "2026-12-05T22:11:17Z"
   },
   "famires-pochi": {
-   "commit": "be162f1",
-   "date": "2026-12-04T22:18:44Z"
+   "commit": "1005507",
+   "date": "2026-12-05T22:18:42Z"
   }
  },
  "stats": {
@@ -40,7 +40,7 @@
   },
   "cupmen": {
    "site_name": "カップ麺ポチ",
-   "total": 63,
+   "total": 64,
    "dated": 53
   },
   "cafe": {
@@ -55,7 +55,7 @@
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 761,
+   "total": 841,
    "dated": 50
   }
  },
