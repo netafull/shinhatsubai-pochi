@@ -49,7 +49,10 @@ def collect_routes(appmod):
     for slug, _name in appmod.GENRES:
         if store.genre_products(slug):
             routes.append("/genre/%s/" % slug)
-    for key in store.chains:
+    for key, info in store.chains.items():
+        if not appmod.is_valid_slug(info["chain"]):  # ストアで除外済みのはずだが、ディレクトリ名に使うので念のため
+            print("[build_static] チェーンの slug が不正なので書き出しません: %r" % info["chain"], file=sys.stderr)
+            continue
         routes.append("/chain/%s/" % key)
     routes += ["/sitemap.xml", "/robots.txt", "/feed.json"]
     return routes

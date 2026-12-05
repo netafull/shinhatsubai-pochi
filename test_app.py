@@ -316,10 +316,6 @@ class Ga4Test(unittest.TestCase):
         self.assertIn("googletagmanager.com/gtag/js?id=G-TEST123456", text)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class PriceFormatTest(unittest.TestCase):
     def test_decimal_floored(self):
         self.assertEqual(appmod._fmt_price(494.64), "494")
@@ -551,3 +547,99 @@ class LastmodTest(unittest.TestCase):
             with open(path, "w") as f:
                 f.write("[1,2")
             self.assertIsNone(appmod.load_lastmod_state(path))
+
+
+def _store_from(products):
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "products.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"generated_at": "2026-11-18", "products": products}, f)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            store = appmod.ProductStore(path)
+    return store, out.getvalue()
+
+
+def _item(**kw):
+    base = {"name": "テスト商品", "launch_date": "2026-11-18", "url": "https://example.com/x",
+            "site": "conbini", "site_name": "コンビニポチ", "chain": "seven", "chain_name": "セブン",
+            "product_id": "1"}
+    base.update(kw)
+    return base
+
+
+class ChainSlugTest(unittest.TestCase):
+    def test_valid_slug(self):
+        for ok in ("seven", "mcdonalds", "a-b", "A1"):
+            self.assertTrue(appmod.is_valid_slug(ok), ok)
+        for ng in ("", "a/b", "a b", "a\"><script>", "..", "セブン", None, 1, "a_b"):
+            self.assertFalse(appmod.is_valid_slug(ng), repr(ng))
+
+    def test_bad_chain_excluded_and_logged(self):
+        store, log = _store_from([_item(), _item(chain='x"><b>', product_id="2"), _item(chain="../evil", product_id="3")])
+        self.assertEqual(len(store.products), 1)
+        self.assertEqual(list(store.chains), ["conbini-seven"])
+        self.assertEqual(log.count("商品を除外しました"), 2)
+
+    def test_chain_links_escape_key(self):
+        saved = appmod.STORE.chains
+        appmod.STORE.chains = {'conbini-a"b': {"site": "conbini", "chain": 'a"b', "chain_name": "x", "site_name": "y"}}
+        try:
+            html_out = appmod._chain_links()
+        finally:
+            appmod.STORE.chains = saved
+        self.assertNotIn('a"b', html_out)
+        self.assertIn("a&quot;b", html_out)
+
+    def test_build_static_skips_invalid_chain(self):
+        import build_static
+        saved = appmod.STORE.chains
+        appmod.STORE.chains = dict(saved)
+        appmod.STORE.chains["conbini-../x"] = {"site": "conbini", "chain": "../x", "chain_name": "x", "site_name": "y"}
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                routes = build_static.collect_routes(appmod)
+        finally:
+            appmod.STORE.chains = saved
+        self.assertFalse(any(".." in r for r in routes))
+
+
+class ReviewUrlTest(unittest.TestCase):
+    def test_non_http_review_url_dropped(self):
+        for bad in ("javascript:alert(1)", "data:text/html,x", "//evil.example/", "ftp://x/y", ""):
+            store, _ = _store_from([_item(review_url=bad)])
+            self.assertIsNone(store.products[0]["review_url"], bad)
+
+    def test_http_review_url_kept(self):
+        for ok in ("https://netaful.jp/archives/1", "http://netaful.jp/archives/1"):
+            store, _ = _store_from([_item(review_url=ok)])
+            self.assertEqual(store.products[0]["review_url"], ok)
+
+
+class CategoryIconMappingTest(unittest.TestCase):
+    def _icon(self, site, category, name="テスト"):
+        p = {"site": site, "category": category, "name": name}
+        r = appmod._category_icon(p)
+        return r and r[0]
+
+    def test_new_category_mappings(self):
+        cases = [("fastfood", "フェア バーガー", "burger"), ("fastfood", "フェア サイド", "sozai"),
+                 ("fastfood", "その他のカレーメニュー", "curry"), ("fastfood", "ラーメン", "noodles"),
+                 ("fastfood", "おつまみ", "sozai"), ("sushi", "サイドメニュー", "sozai"),
+                 ("sushi", "デザート・ドリンク", "sweets"), ("cafe", "ベーカリー", "bread"),
+                 ("cafe", "ホットサンド", "sandwich")]
+        for site, cat, slug in cases:
+            self.assertEqual(self._icon(site, cat), slug, (site, cat))
+
+    def test_icon_files_exist(self):
+        base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "icons", "cat")
+        for site, m in appmod.CATEGORY_ICONS.items():
+            for cat, slug in m.items():
+                self.assertTrue(os.path.exists(os.path.join(base, slug + ".svg")), (site, cat, slug))
+
+    def test_fastfood_without_category_is_guessed_from_name(self):
+        self.assertEqual(self._icon("fastfood", None, "トムヤムクンらーめん"), "noodles")
+        self.assertIsNone(self._icon("fastfood", "おすすめ", "ガリマヨチキンバーガー"))  # 汎用カテゴリーは推定しない
+
+
+if __name__ == "__main__":
+    unittest.main()

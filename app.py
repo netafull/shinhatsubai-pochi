@@ -101,6 +101,18 @@ def reference_date():
     return datetime.datetime.now(JST).date()
 
 
+_SLUG_RE = re.compile(r"[A-Za-z0-9-]+")
+
+
+def is_valid_slug(v):
+    """チェーンの slug として使える文字列か（英数字とハイフンだけ。URL・ディレクトリ名にそのまま使うため）。"""
+    return isinstance(v, str) and _SLUG_RE.fullmatch(v) is not None
+
+
+def _is_http_url(v):
+    return isinstance(v, str) and (v.startswith("https://") or v.startswith("http://"))
+
+
 class ProductStore:
     """data/products.json（aggregate.py の出力）を読み、検証して索引を作る。
 
@@ -142,10 +154,12 @@ class ProductStore:
         if not launch_date_in_range(item["launch_date"], reference_date()):
             return None, "launch_date が範囲外（date_range.py）"
         url = item.get("url")
-        if not isinstance(url, str) or not (url.startswith("https://") or url.startswith("http://")):
+        if not _is_http_url(url):
             return None, "url がない/URLでない"
         if item.get("site") not in GENRE_NAMES:
             return None, "site が未知"
+        if not is_valid_slug(item.get("chain")):
+            return None, "チェーンの slug が英数字・ハイフンだけでない（チェーンごと集約から除外）"
         p = dict(item)
         for k in ("category", "price_note", "description", "review_url", "review_title"):
             if not isinstance(p.get(k), str) or not p.get(k):
@@ -156,6 +170,8 @@ class ProductStore:
                 p[k] = None
             elif isinstance(v, float) and v.is_integer():
                 p[k] = int(v)
+        if not _is_http_url(p.get("review_url")):
+            p["review_url"] = None  # レビューへのリンクも url と同じく http(s) だけ
         if not isinstance(p.get("region_text"), str) or not p["region_text"].strip():
             p["region_text"] = None
         if p.get("price_tax") not in ("incl", "excl"):
@@ -333,17 +349,20 @@ CATEGORY_ICONS = {
         **_m("snack", "お菓子"), **_m("drink", "飲料", "コーヒー・フラッペ"), **_m("alcohol", "お酒"),
     },
     "fastfood": {
-        **_m("burger", "バーガー", "ハンバーガー"), **_m("sozai", "サイド", "おかず", "惣菜"),
+        **_m("burger", "バーガー", "ハンバーガー", "フェア バーガー"),
+        **_m("sozai", "サイド", "おかず", "惣菜", "フェア サイド", "おつまみ"),
+        **_m("noodles", "ラーメン"),
         **_m("sweets", "デザート・シェイク", "デザート", "スイーツ＆ドリンク"),
-        **_m("drink", "ドリンク", "ドリンク／スープ"), **_m("curry", "カレー"),
+        **_m("drink", "ドリンク", "ドリンク／スープ"), **_m("curry", "カレー", "その他のカレーメニュー"),
         **_m("donburi", "丼", "牛丼", "こだわり丼", "吉野家の丼", "定食", "盛合せ",
              "ヘビー級", "ライト級", "豚焼肉"),
     },
     "cafe": {
-        **_m("drink", "ビバレッジ", "ドリンク"), **_m("bread", "フード"),
+        **_m("drink", "ビバレッジ", "ドリンク"), **_m("bread", "フード", "ベーカリー"), **_m("sandwich", "ホットサンド"),
         **_m("sweets", "デザート", "スナック"),
     },
-    "sushi": {**_m("sushi", "にぎり", "にぎり一貫", "ぐんかん・細巻"), **_m("sweets", "デザート")},
+    "sushi": {**_m("sushi", "にぎり", "にぎり一貫", "ぐんかん・細巻"), **_m("sweets", "デザート", "デザート・ドリンク"),
+              **_m("sozai", "サイドメニュー")},
 }
 
 
@@ -356,7 +375,7 @@ ICON_LABELS = {
     "alcohol": "お酒", "other": "その他",
 }
 # 元データにカテゴリーがないとき、商品名から推定してよいサイト（セブン・ローソン・回転寿司など）
-GUESS_SITES = ("conbini", "sushi", "famires")
+GUESS_SITES = ("conbini", "fastfood", "sushi", "famires")
 
 
 def _category_icon(p):
@@ -459,7 +478,7 @@ def _chain_links(site=None):
         info = STORE.chains[key]
         if site is not None and info["site"] != site:
             continue
-        items += '<li><a href="/chain/%s/">%s</a></li>' % (key, e(info["chain_name"]))
+        items += '<li><a href="/chain/%s/">%s</a></li>' % (e(key, True), e(info["chain_name"]))
     return '<ul class="ms-nav-chips">%s</ul>' % items if items else ""
 
 
