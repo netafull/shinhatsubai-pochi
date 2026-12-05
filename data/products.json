@@ -1,26 +1,26 @@
 {
- "generated_at": "2026-12-05T08:00:30+09:00",
+ "generated_at": "2026-12-05T15:39:22+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "de21f3f",
-   "date": "2026-12-04T22:05:24Z"
+   "commit": "eb17fae",
+   "date": "2026-12-05T06:14:11Z"
   },
   "fastfood-pochi": {
    "commit": "3930396",
    "date": "2026-12-04T22:42:17Z"
   },
   "cupmen-pochi": {
-   "commit": "9f45a33",
-   "date": "2026-12-04T22:20:58Z"
+   "commit": "c560026",
+   "date": "2026-12-05T06:13:51Z"
   },
   "cafe-pochi": {
-   "commit": "bc5a6fb",
-   "date": "2026-12-04T22:07:35Z"
+   "commit": "bce2906",
+   "date": "2026-12-05T06:15:24Z"
   },
   "sushi-pochi": {
-   "commit": "43c9e71",
-   "date": "2026-12-04T22:11:33Z"
+   "commit": "1e78e65",
+   "date": "2026-12-05T06:14:35Z"
   },
   "famires-pochi": {
    "commit": "be162f1",
