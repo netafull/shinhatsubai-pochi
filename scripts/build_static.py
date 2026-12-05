@@ -11,6 +11,9 @@ docs/ に書き出す。docs/ をコミットすると GitHub Pages から公開
                  max とすると data/products.json 内の最新の発売日を基準にする（試作用）。
                  YYYY-MM-DD の日付を直接指定もできる。
 
+sitemap の lastmod は data/lastmod.json（URLごとの指紋と最終変更日）で管理する。ここで前回の状態と
+今回のページ内容を比べて更新し、全ページの描画に成功したあとにだけ書き出す。
+
 どれか1つでも 200 以外が返ったら、出力先には触れずにエラーで終了する
 （不完全な書き出しを残さないため、先に全部レンダリングしてから書き出す）。
 """
@@ -71,10 +74,17 @@ def render_all(client, routes):
     return pages, errors
 
 
-def build(out_dir, reference):
+def build(out_dir, reference, lastmod_path=None):
     if reference:
         os.environ["REFERENCE_DATE"] = reference
     import app as appmod  # noqa: E402  REFERENCE_DATE を読む前に環境変数を入れるため遅延 import
+
+    # sitemap の lastmod: 前回の状態と今回のページ内容の指紋を比べて更新する（描画より前に、メモリ上で差し替える）。
+    # data/lastmod.json への書き込みは、全ページの描画に成功したあとだけ（失敗時に状態だけ進めない）。
+    lastmod_path = lastmod_path or appmod.LASTMOD_PATH
+    new_lastmod = appmod.next_lastmod_state(appmod.load_lastmod_state(lastmod_path), appmod.STORE,
+                                            appmod.reference_date())
+    appmod.LASTMOD_STATE = new_lastmod
 
     routes = collect_routes(appmod)
     client = appmod.app.test_client()
@@ -84,6 +94,8 @@ def build(out_dir, reference):
             print("[build_static] エラー: %s -> HTTP %s" % (route, status), file=sys.stderr)
         print("[build_static] 書き出しを中止しました（出力先には触れていません）", file=sys.stderr)
         return 1
+
+    appmod.save_lastmod_state(new_lastmod, lastmod_path)
 
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
@@ -119,6 +131,7 @@ def build(out_dir, reference):
     print("  ページ: %d（トップ1・日付%d・ジャンル%d・チェーン%d・sitemap.xml・robots.txt）"
           % (len(pages), n_date, n_genre, n_chain))
     print("  静的ファイル: %d（%s）" % (len(static_files), "、".join(sorted(static_files))))
+    print("  lastmod 状態: %s（%dURL）" % (lastmod_path, len(new_lastmod)))
     print("  CNAME: %s / .nojekyll: あり" % CNAME)
     return 0
 

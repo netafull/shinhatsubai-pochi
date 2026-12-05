@@ -17,6 +17,7 @@
   （scripts/build_static.py --reference max）。
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -24,6 +25,7 @@ import re
 
 from flask import Flask, Response, abort
 
+from date_range import launch_date_in_range
 from icon_guess import guess_icon
 
 # ---------- サイト名・基本設定 ----------
@@ -60,6 +62,8 @@ SERIES_SITES = (
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "data", "products.json")
+# sitemap の lastmod の状態（URLごとの中身の指紋と最終変更日）。build_static.py が更新し、sitemap ルートは読むだけ
+LASTMOD_PATH = os.path.join(BASE_DIR, "data", "lastmod.json")
 
 CAUTION = ("価格・発売日・販売地域などは変更される場合があります。"
            "購入前に、各チェーンの公式ページでも最新の情報をご確認ください。")
@@ -135,6 +139,8 @@ class ProductStore:
             return None, "name がない"
         if not _is_date(item.get("launch_date")):
             return None, "launch_date が実在する日付でない"
+        if not launch_date_in_range(item["launch_date"], reference_date()):
+            return None, "launch_date が範囲外（date_range.py）"
         url = item.get("url")
         if not isinstance(url, str) or not (url.startswith("https://") or url.startswith("http://")):
             return None, "url がない/URLでない"
@@ -560,19 +566,95 @@ def chain(key):
                    _crumbs((title, canonical)))
 
 
+# ---------- sitemap の lastmod ----------
+# 各URLの「中身の指紋」（そのページに載る商品データのハッシュ）が前回と変わったときだけ、lastmod をその日にする。
+# 状態は data/lastmod.json（build_static.py が更新して commit に乗せる）。このモジュールは読むだけで、
+# sitemap ルートの描画は副作用を持たない。generated_at のように毎回変わる値は指紋に入れない。
+# 共通テンプレート・文言の変更は PAGES_UPDATED で表す（lastmod は PAGES_UPDATED より古くしない）。
+
+def load_lastmod_state(path=LASTMOD_PATH):
+    """data/lastmod.json の {URLパス: {"hash", "lastmod"}} を返す。無い・壊れている場合は None。"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            pages = json.load(f)["pages"]
+        if not isinstance(pages, dict):
+            return None
+        return pages
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def save_lastmod_state(pages, path=LASTMOD_PATH):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"version": 1, "pages": pages}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+def sitemap_pages(store, ref):
+    """sitemap に載るURLパス -> (そのページに載る商品, 商品以外の中身を決める追加文字列)。"""
+    ref_str = ref.isoformat()
+    lo = (ref - datetime.timedelta(days=13)).isoformat()
+    hi = (ref + datetime.timedelta(days=30)).isoformat()
+    # トップは基準日の文言と、基準日の前後（先週〜近日）の商品が中身になる
+    pages = {"/": ([p for p in store.products if lo <= p["launch_date"] <= hi], ref_str)}
+    for date_str in store.dates:
+        pages["/date/%s/" % date_str] = (store.on(date_str), "")
+    for slug, _name in GENRES:
+        items = store.genre_products(slug)
+        if items:
+            pages["/genre/%s/" % slug] = (items, "")
+    for key in store.chains:
+        pages["/chain/%s/" % key] = (store.chain_products(key)[1], "")
+    return pages
+
+
+def _fingerprint(products, extra):
+    rows = sorted(json.dumps(p, sort_keys=True, ensure_ascii=False) for p in products)
+    return hashlib.sha256((extra + "\n" + "\n".join(rows)).encode("utf-8")).hexdigest()[:16]
+
+
+def next_lastmod_state(old, store, today):
+    """前回の状態 old（None なら初回）と今回のページ内容から、新しい状態を返す。today は date。
+
+    - 指紋が前回と同じURLは lastmod を据え置く。変わったURL・新しいURLは today。
+    - 初回（old が None）は、トップは today、それ以外は載る商品の最新の発売日（today を超えない）で埋める。
+      「全部今日」を避けるための初期値。"""
+    today_s = today.isoformat()
+    new = {}
+    for path, (products, extra) in sitemap_pages(store, today).items():
+        h = _fingerprint(products, extra)
+        if old is None:
+            if path == "/" or not products:
+                lm = today_s
+            else:
+                lm = min(max(p["launch_date"] for p in products), today_s)
+        else:
+            prev = old.get(path) if isinstance(old.get(path), dict) else {}
+            lm = prev["lastmod"] if prev.get("hash") == h and _is_date(prev.get("lastmod")) else today_s
+        new[path] = {"hash": h, "lastmod": lm}
+    return new
+
+
+# data/lastmod.json（起動時に読み込む。build_static.py は更新後の状態をここへ差し替えてから描画する）
+LASTMOD_STATE = load_lastmod_state()
+
+
+def lastmod_for(path, state, today):
+    """sitemap に出す lastmod。状態に無ければ PAGES_UPDATED。PAGES_UPDATED より古くしない。today（JST）より未来にしない。"""
+    entry = (state or {}).get(path)
+    lm = entry.get("lastmod") if isinstance(entry, dict) else None
+    lm = lm if _is_date(lm) else PAGES_UPDATED
+    return min(max(lm, PAGES_UPDATED), today.isoformat())
+
+
 @app.route("/sitemap.xml")
 def sitemap():
-    gen_date = (STORE.generated_at or "")[:10]
-    lastmod = max(d for d in (PAGES_UPDATED, gen_date) if _is_date(d)) if _is_date(gen_date) else PAGES_UPDATED
-    urls = [(SITE_URL + "/", lastmod)]
-    for date_str in STORE.dates:
-        urls.append(("%s/date/%s/" % (SITE_URL, date_str), max(lastmod, date_str)))
-    for slug, _name in GENRES:
-        if STORE.genre_products(slug):
-            urls.append(("%s/genre/%s/" % (SITE_URL, slug), lastmod))
-    for key in STORE.chains:
-        urls.append(("%s/chain/%s/" % (SITE_URL, key), lastmod))
-    body = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (html.escape(u), m) for u, m in urls)
+    today = reference_date()
+    paths = list(sitemap_pages(STORE, today))
+    body = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>"
+                   % (html.escape(SITE_URL + path), lastmod_for(path, LASTMOD_STATE, today))
+                   for path in paths)
     return Response('<?xml version="1.0" encoding="UTF-8"?>\n'
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>' % body,
                     mimetype="application/xml")
