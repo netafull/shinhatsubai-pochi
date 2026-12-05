@@ -26,6 +26,12 @@
   レビュー記事の URL とタイトルを引いて付ける。複数ある場合は最新の記事を1本だけ付ける。
 - region_text（販売地域。主にコンビニ）が空でない文字列なら商品に持たせる。
   同名・同発売日で地域違いの商品を、表示側で見分けるために使う。
+- launch_date が範囲外（date_range.py の MIN_LAUNCH_DATE 未満、または今日（JST）+MAX_FUTURE_DAYS 日超）の
+  商品は載せず、件数とサンプルをログに出す（app.py の表示側でも同じ関数で除外する）。
+- 前回の data/products.json とサイト別の掲載件数を比べ、前回20件以上のサイトが50%未満に減っていたら、
+  書き出さずに終了コード1で止まる（データ源の部分欠落を公開しないため）。
+  本当に減ったときは環境変数 ALLOW_COUNT_DROP=1 か --allow-drop で検査を飛ばせる。
+  前回のファイルが無い・壊れているときは検査しない。
 - 出力の sources に、各リポジトリの HEAD のコミットハッシュと日付を記録する（git が失敗したら null）。
 """
 import argparse
@@ -37,6 +43,9 @@ import subprocess
 import sys
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, BASE_DIR)
+
+from date_range import launch_date_in_range, jst_today, MIN_LAUNCH_DATE, MAX_FUTURE_DAYS  # noqa: E402
 # 既定の取り込み元: 環境変数 POCHI_REPOS、なければこのプロジェクトの親ディレクトリ
 DEFAULT_REPOS = os.environ.get("POCHI_REPOS") or os.path.dirname(BASE_DIR)
 
@@ -51,11 +60,43 @@ SITES = (
 )
 
 
+# 件数の歯止め: 前回この件数以上のサイトが、前回の何割未満に減ったら止めるか
+DROP_MIN_PREVIOUS = 20
+DROP_RATIO = 0.5
+# 範囲外の日付を理由つきログに出すときのサンプル数
+OUT_OF_RANGE_SAMPLES = 5
+
+
 def _is_date(value):
     try:
         return isinstance(value, str) and datetime.date.fromisoformat(value).isoformat() == value
     except ValueError:
         return False
+
+
+def load_previous_counts(path):
+    """前回の products.json からサイト別の掲載件数を返す。ファイルが無い・壊れている場合は None。"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        counts = {}
+        for p in doc["products"]:
+            counts[p["site"]] = counts.get(p["site"], 0) + 1
+        return counts
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def find_count_drops(previous, current):
+    """前回20件以上で、今回が前回の50%未満のサイトを [(site, 前回, 今回)] で返す（ちょうど50%は対象外）。"""
+    if not previous:
+        return []
+    drops = []
+    for site, prev in previous.items():
+        cur = current.get(site, 0)
+        if prev >= DROP_MIN_PREVIOUS and cur < prev * DROP_RATIO:
+            drops.append((site, prev, cur))
+    return drops
 
 
 def _num(value):
@@ -129,9 +170,11 @@ def _git_head(repo_dir):
         return None
 
 
-def aggregate(repos_dir):
+def aggregate(repos_dir, today=None):
+    today = today or jst_today()
     products = []
     stats = {}
+    out_of_range = []  # (site, name, launch_date)
     for repo_name, site_slug, site_name in SITES:
         repo_dir = os.path.join(repos_dir, repo_name)
         with open(os.path.join(repo_dir, "config.json"), encoding="utf-8") as f:
@@ -148,6 +191,9 @@ def aggregate(repos_dir):
             total += 1
             launch = raw.get("launch_date")
             if not _is_date(launch):
+                continue
+            if not launch_date_in_range(launch, today):
+                out_of_range.append((site_slug, raw.get("name"), launch))
                 continue
             chain = raw.get("chain")
             product_id = raw.get("product_id")
@@ -179,6 +225,11 @@ def aggregate(repos_dir):
                 "review_title": review[1] if review else None,
             })
         stats[site_slug] = {"site_name": site_name, "total": total, "dated": dated}
+    if out_of_range:
+        print("[aggregate] 発売日が範囲外（%s 〜 今日+%d日）の商品を %d件 除外: %s" % (
+            MIN_LAUNCH_DATE, MAX_FUTURE_DAYS, len(out_of_range),
+            "、".join("%s/%s(%s)" % o for o in out_of_range[:OUT_OF_RANGE_SAMPLES])
+            + (" ほか" if len(out_of_range) > OUT_OF_RANGE_SAMPLES else "")), file=sys.stderr)
     products.sort(key=lambda p: (p["launch_date"], p["site"], p["chain"], p["name"]))
     return products, stats
 
@@ -190,9 +241,25 @@ def main():
                              "（既定: 環境変数 POCHI_REPOS、なければこのプロジェクトの親ディレクトリ）")
     parser.add_argument("--out", default=os.path.join(BASE_DIR, "data", "products.json"),
                         help="出力先（既定: data/products.json）")
+    parser.add_argument("--allow-drop", action="store_true",
+                        help="サイト別の件数が前回から大きく減っても止まらない（環境変数 ALLOW_COUNT_DROP=1 でも可）")
     args = parser.parse_args()
 
     products, stats = aggregate(args.repos)
+    current_counts = {}
+    for p in products:
+        current_counts[p["site"]] = current_counts.get(p["site"], 0) + 1
+    drops = find_count_drops(load_previous_counts(args.out), current_counts)
+    if drops and not (args.allow_drop or os.environ.get("ALLOW_COUNT_DROP") == "1"):
+        for site, prev, cur in drops:
+            print("[aggregate] エラー: %s の件数が前回 %d件 → 今回 %d件 に急減（前回の%d%%未満）"
+                  % (site, prev, cur, int(DROP_RATIO * 100)), file=sys.stderr)
+        print("[aggregate] %s を書き換えずに中止しました。データ源の欠落でなく本当に減ったときは "
+              "ALLOW_COUNT_DROP=1 または --allow-drop で再実行してください" % args.out, file=sys.stderr)
+        return 1
+    if drops:
+        print("[aggregate] 件数の急減を検出しましたが、許可指定のため続行します: %s"
+              % drops, file=sys.stderr)
     dates = [p["launch_date"] for p in products]
     doc = {
         "generated_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(timespec="seconds"),

@@ -45,6 +45,8 @@
 ```
 app.py                  Flask アプリ（data/products.json を読んで描画）
 data/products.json      集約済みデータ（aggregate.py の出力。試作のスナップショット）
+data/lastmod.json       sitemap の lastmod の状態（URLごとの中身の指紋と最終変更日。build_static.py が更新）
+date_range.py           発売日として受け付ける範囲（2020-01-01 〜 今日(JST)+120日）。aggregate.py と app.py が共有
 scripts/aggregate.py    6サイトのデータを正規化して data/products.json を生成
 scripts/build_static.py Flask の test_client で全ルートを描画し docs/ へ静的書き出し
 static/style.css        道の駅ポチの CSS を土台にアクセント色を変更＋固有の追加分
@@ -83,6 +85,8 @@ cd ~/Documents/Claude/Code/shinhatsubai-pochi
 
 - 起動は Cloud Scheduler のジョブ `shinhatsubai-pochi-update`（毎日8:00 JST、6サイトの更新 7:00〜7:45頃 の後）。`schedule:` を使わないのは、GitHub の cron が高負荷時にスキップされるため。
 - GA4 は GitHub のリポジトリ変数 `GA4_ID` を設定すれば、ビルド時にタグが入ります（未設定なら出力なし）。
+- **件数の歯止め**：`aggregate.py` は、前回の `data/products.json` よりサイト別の件数が大きく減ったとき（前回20件以上のサイトが50%未満に）終了コード1で止まり、`products.json` を書き換えません（ワークフローが失敗し、前日の公開物が残ります）。データ源が本当に減ったときは、`ALLOW_COUNT_DROP=1 python scripts/aggregate.py ...` か `--allow-drop` を付けて手元で実行するか、ワークフローの Aggregate ステップに一時的に環境変数を足してください。前回のファイルが無い・壊れているときは検査しません。
+- **sitemap の lastmod**：ページごとの中身の指紋が前回と変わったURLだけ、その日（JST）にします。状態は `data/lastmod.json`（`build_static.py` が全ページの描画に成功したあとで更新し、ワークフローの commit に含まれる）。共通テンプレート・文言を変えたら `PAGES_UPDATED` を更新すると、それより古い lastmod が引き上げられます。
 - `data/products.json` は git 管理に含めます（アプリとテストの入力で、差分履歴も残るため）。CI では毎回再生成されます。
 
 ## 本番化のときに必要な作業

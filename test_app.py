@@ -2,13 +2,22 @@
 
 実行: .venv/bin/python -m unittest test_app
 """
+import contextlib
 import datetime
+import io
+import json
 import os
+import sys
+import tempfile
 import unittest
 
 os.environ.setdefault("REFERENCE_DATE", "2026-11-18")  # データ内の最新日を「今日」にする
 
 import app as appmod  # noqa: E402
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
+import aggregate as aggmod  # noqa: E402
+import date_range  # noqa: E402
 
 
 class StoreTest(unittest.TestCase):
@@ -326,3 +335,219 @@ class GroupedOrderTest(unittest.TestCase):
         self.assertLess(asc.index("/date/2026-11-25/"), asc.index("/date/2026-11-30/"))
         desc = appmod._grouped_by_date(ps)
         self.assertLess(desc.index("/date/2026-11-30/"), desc.index("/date/2026-11-23/"))
+
+
+# ---------- 件数の歯止め（aggregate.py） ----------
+def _write_repos(root, counts, launch="2026-11-18"):
+    """6リポジトリの最小の疑似データ源を作る。counts: {サイトslug: 件数}。"""
+    for repo, slug, _label in aggmod.SITES:
+        d = os.path.join(root, repo)
+        os.makedirs(os.path.join(d, "data", "products", "c1"))
+        with open(os.path.join(d, "config.json"), "w", encoding="utf-8") as f:
+            json.dump({"site_url": "https://%s.netaful.jp" % slug, "chains": [{"slug": "c1", "name": "チェーン1"}]}, f)
+        for i in range(counts.get(slug, 0)):
+            with open(os.path.join(d, "data", "products", "c1", "%d.json" % i), "w", encoding="utf-8") as f:
+                json.dump({"chain": "c1", "product_id": str(i), "name": "商品%d" % i, "launch_date": launch,
+                           "price": 100}, f, ensure_ascii=False)
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def _run_aggregate(repos, out, *extra, env=None):
+    argv = sys.argv
+    sys.argv = ["aggregate.py", "--repos", repos, "--out", out] + list(extra)
+    old_env = os.environ.get("ALLOW_COUNT_DROP")
+    os.environ.pop("ALLOW_COUNT_DROP", None)
+    if env:
+        os.environ["ALLOW_COUNT_DROP"] = env
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = aggmod.main()
+    finally:
+        sys.argv = argv
+        os.environ.pop("ALLOW_COUNT_DROP", None)
+        if old_env is not None:
+            os.environ["ALLOW_COUNT_DROP"] = old_env
+    return code, err.getvalue()
+
+
+class CountDropTest(unittest.TestCase):
+    def test_drop_below_half_detected(self):
+        self.assertEqual(aggmod.find_count_drops({"a": 207}, {"a": 10}), [("a", 207, 10)])
+
+    def test_exactly_half_is_ok_and_just_below_is_not(self):
+        self.assertEqual(aggmod.find_count_drops({"a": 100}, {"a": 50}), [])
+        self.assertEqual(aggmod.find_count_drops({"a": 100}, {"a": 49}), [("a", 100, 49)])
+
+    def test_previous_under_20_is_ignored(self):
+        self.assertEqual(aggmod.find_count_drops({"a": 19}, {"a": 0}), [])
+        self.assertEqual(aggmod.find_count_drops({"a": 20}, {"a": 9}), [("a", 20, 9)])
+
+    def test_site_vanishing_counts_as_zero(self):
+        self.assertEqual(aggmod.find_count_drops({"a": 30}, {}), [("a", 30, 0)])
+
+    def test_no_previous_means_no_check(self):
+        self.assertEqual(aggmod.find_count_drops(None, {"a": 0}), [])
+
+    def test_previous_file_missing_or_broken(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(aggmod.load_previous_counts(os.path.join(d, "nope.json")))
+            bad = os.path.join(d, "bad.json")
+            with open(bad, "w") as f:
+                f.write("{broken")
+            self.assertIsNone(aggmod.load_previous_counts(bad))
+
+    def test_main_stops_and_keeps_previous_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            repos, out = os.path.join(d, "repos"), os.path.join(d, "products.json")
+            _write_repos(repos, {"conbini": 30, "sushi": 25})
+            self.assertEqual(_run_aggregate(repos, out)[0], 0)  # 前回ファイルが無い: 止まらない
+            before = _read(out)
+            import shutil
+            shutil.rmtree(repos)
+            _write_repos(repos, {"conbini": 30, "sushi": 5})
+            code, err = _run_aggregate(repos, out)
+            self.assertEqual(code, 1)
+            self.assertIn("sushi", err)
+            self.assertIn("25件 → 今回 5件", err)
+            self.assertEqual(_read(out), before)  # 書き換えない
+
+    def test_main_escape_hatches(self):
+        for extra, env in ((("--allow-drop",), None), ((), "1")):
+            with tempfile.TemporaryDirectory() as d:
+                repos, out = os.path.join(d, "repos"), os.path.join(d, "products.json")
+                _write_repos(repos, {"conbini": 40})
+                self.assertEqual(_run_aggregate(repos, out)[0], 0)
+                import shutil
+                shutil.rmtree(repos)
+                _write_repos(repos, {"conbini": 3})
+                code, _err = _run_aggregate(repos, out, *extra, env=env)
+                self.assertEqual(code, 0)
+                self.assertEqual(len(json.loads(_read(out))["products"]), 3)
+
+
+# ---------- 日付の範囲 ----------
+class DateRangeTest(unittest.TestCase):
+    TODAY = datetime.date(2026, 12, 5)
+
+    def test_bounds(self):
+        ok = date_range.launch_date_in_range
+        self.assertTrue(ok("2020-01-01", self.TODAY))
+        self.assertFalse(ok("2019-12-31", self.TODAY))
+        self.assertTrue(ok((self.TODAY + datetime.timedelta(days=120)).isoformat(), self.TODAY))
+        self.assertFalse(ok((self.TODAY + datetime.timedelta(days=121)).isoformat(), self.TODAY))
+        self.assertFalse(ok("2099-12-31", self.TODAY))
+        self.assertFalse(ok("2026-02-30", self.TODAY))
+        self.assertFalse(ok(None, self.TODAY))
+
+    def test_aggregate_drops_out_of_range(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write_repos(d, {"conbini": 2})
+            p = os.path.join(d, "conbini-pochi", "data", "products", "c1", "x.json")
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump({"chain": "c1", "product_id": "x", "name": "未来すぎ", "launch_date": "2099-12-31"}, f, ensure_ascii=False)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                products, _stats = aggmod.aggregate(d, today=self.TODAY)
+            self.assertEqual(len(products), 2)
+            self.assertIn("1件 除外", err.getvalue())
+            self.assertIn("未来すぎ", err.getvalue())
+
+    def test_store_excludes_out_of_range(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "products.json")
+            items = [_product(product_id="1"), _product(product_id="2", launch_date="2099-12-31"),
+                     _product(product_id="3", launch_date="2019-01-01")]
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"generated_at": "2026-11-18T08:00:00+09:00", "products": items}, f)
+            with contextlib.redirect_stdout(io.StringIO()):
+                store = appmod.ProductStore(path)
+            self.assertEqual([p["product_id"] for p in store.products], ["1"])
+
+
+# ---------- sitemap の lastmod ----------
+class LastmodTest(unittest.TestCase):
+    TODAY = datetime.date(2026, 11, 18)  # テストの REFERENCE_DATE と同じ
+
+    def _store(self, d, items, generated_at="2026-11-18T08:00:00+09:00"):
+        path = os.path.join(d, "products.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"generated_at": generated_at, "products": items}, f, ensure_ascii=False)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return appmod.ProductStore(path)
+
+    def _items(self):
+        return [_product(product_id="1", launch_date="2026-11-10"),
+                _product(product_id="2", launch_date="2026-11-12", chain="lawson", chain_name="ローソン"),
+                _product(product_id="3", launch_date="2026-11-30")]
+
+    def test_first_run_initial_values(self):
+        with tempfile.TemporaryDirectory() as d:
+            st = appmod.next_lastmod_state(None, self._store(d, self._items()), self.TODAY)
+            self.assertEqual(st["/"]["lastmod"], "2026-11-18")
+            self.assertEqual(st["/date/2026-11-10/"]["lastmod"], "2026-11-10")
+            self.assertEqual(st["/date/2026-11-30/"]["lastmod"], "2026-11-18")  # 未来日は今日で頭打ち
+            self.assertEqual(st["/genre/conbini/"]["lastmod"], "2026-11-18")  # 最新の発売日 11-30 を今日で頭打ち
+            self.assertEqual(st["/chain/conbini-lawson/"]["lastmod"], "2026-11-12")
+
+    def test_same_fingerprint_keeps_date_changed_gets_today(self):
+        with tempfile.TemporaryDirectory() as d:
+            items = self._items()
+            first = appmod.next_lastmod_state(None, self._store(d, items), self.TODAY)
+            later = datetime.date(2026, 11, 19)
+            items[0] = dict(items[0], price=999)  # 11-10 の商品だけ変更
+            second = appmod.next_lastmod_state(first, self._store(d, items), later)
+            self.assertEqual(second["/date/2026-11-10/"]["lastmod"], "2026-11-19")
+            self.assertEqual(second["/date/2026-11-12/"]["lastmod"], first["/date/2026-11-12/"]["lastmod"])
+            self.assertEqual(second["/chain/conbini-lawson/"]["lastmod"], "2026-11-12")
+            self.assertEqual(second["/genre/conbini/"]["lastmod"], "2026-11-19")  # 含まれる商品が変わった
+
+    def test_generated_at_alone_does_not_change(self):
+        with tempfile.TemporaryDirectory() as d:
+            items = self._items()
+            first = appmod.next_lastmod_state(None, self._store(d, items), self.TODAY)
+            store2 = self._store(d, items, generated_at="2026-11-19T08:00:00+09:00")
+            second = appmod.next_lastmod_state(first, store2, self.TODAY)  # 同じ日に再実行
+            self.assertEqual(first, second)
+            # 日付ページ・ジャンル・チェーンは翌日になっても据え置き（トップだけ基準日が文言に入るので変わる）
+            third = appmod.next_lastmod_state(first, store2, datetime.date(2026, 11, 20))
+            for path in first:
+                if path != "/":
+                    self.assertEqual(third[path], first[path], path)
+            self.assertEqual(third["/"]["lastmod"], "2026-11-20")
+
+    def test_new_url_gets_today(self):
+        with tempfile.TemporaryDirectory() as d:
+            items = self._items()
+            first = appmod.next_lastmod_state(None, self._store(d, items), self.TODAY)
+            items.append(_product(product_id="9", launch_date="2026-11-05"))
+            second = appmod.next_lastmod_state(first, self._store(d, items), datetime.date(2026, 11, 19))
+            self.assertEqual(second["/date/2026-11-05/"]["lastmod"], "2026-11-19")
+
+    def test_lastmod_for_floor_and_ceiling(self):
+        state = {"/a/": {"hash": "x", "lastmod": "2026-01-01"}, "/b/": {"hash": "x", "lastmod": "2099-01-01"},
+                 "/c/": {"hash": "x", "lastmod": "2026-11-18"}}
+        today = datetime.date(2026, 12, 5)
+        self.assertEqual(appmod.lastmod_for("/a/", state, today), appmod.PAGES_UPDATED)  # テンプレート変更日に引き上げ
+        self.assertEqual(appmod.lastmod_for("/b/", state, today), "2026-12-05")  # 未来にしない
+        self.assertEqual(appmod.lastmod_for("/zzz/", state, today), appmod.PAGES_UPDATED)  # 状態に無い
+        self.assertEqual(appmod.lastmod_for("/zzz/", None, today), appmod.PAGES_UPDATED)
+
+    def test_sitemap_route_has_no_future_dates(self):
+        text = appmod.app.test_client().get("/sitemap.xml").get_data(as_text=True)
+        import re
+        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", text)
+        self.assertGreater(len(mods), 0)
+        self.assertTrue(all(m <= appmod.reference_date().isoformat() for m in mods))
+
+    def test_corrupt_state_file_is_none(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "lastmod.json")
+            self.assertIsNone(appmod.load_lastmod_state(path))
+            with open(path, "w") as f:
+                f.write("[1,2")
+            self.assertIsNone(appmod.load_lastmod_state(path))
