@@ -3,7 +3,7 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-05T15:39:23+09:00",
+ "generated": "2026-12-05T16:24:22+09:00",
  "items": [
   {
    "id": "conbini:seicomart-20261130_02",
@@ -302,7 +302,7 @@
    "image_link": null,
    "source": "fastfood",
    "source_name": "ファストフードポチ",
-   "icon": null
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/burger.svg"
   },
   {
    "id": "fastfood:zetteria-burger020100",
@@ -315,7 +315,7 @@
    "image_link": null,
    "source": "fastfood",
    "source_name": "ファストフードポチ",
-   "icon": null
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/burger.svg"
   },
   {
    "id": "fastfood:zetteria-burger020101",
@@ -328,7 +328,7 @@
    "image_link": null,
    "source": "fastfood",
    "source_name": "ファストフードポチ",
-   "icon": null
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/burger.svg"
   },
   {
    "id": "fastfood:zetteria-burger020102",
@@ -341,7 +341,7 @@
    "image_link": null,
    "source": "fastfood",
    "source_name": "ファストフードポチ",
-   "icon": null
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/burger.svg"
   },
   {
    "id": "fastfood:zetteria-burger020099",
@@ -354,7 +354,7 @@
    "image_link": null,
    "source": "fastfood",
    "source_name": "ファストフードポチ",
-   "icon": null
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/burger.svg"
   },
   {
    "id": "sushi:sushiro-5359",
