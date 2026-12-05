@@ -319,9 +319,25 @@ def _price_html(p):
             '<span class="ms-parking-label">%s</span></span></p>' % (e(text), e(tax)))
 
 
+# 公式説明文の「※」で始まる注意書きのうち、アレルゲン・製造設備・乳児への注意を述べる文。
+# 食ポチはアレルゲンを表示しない方針（2026-12-04）で、80字の抜粋では注意書きが途中で切れて
+# 不完全な情報になるため、抜粋の前に取り除く（全文はリンク先の公式・各ポチで確認できる）。
+_CAUTION_SENTENCE_RE = re.compile(r"※[^※。]*。?")
+_CAUTION_WORDS_RE = re.compile(
+    r"小麦|卵|乳|えび|エビ|海老|かに|カニ|蟹|そば|落花生|ピーナッツ|くるみ|クルミ|"
+    r"アレルゲン|アレルギー|特定原材料|設備|製造工場|はちみつ|ハチミツ|蜂蜜")
+
+
+def _strip_caution(text):
+    """説明文から、アレルゲン等の注意書き（※で始まる文）を取り除く。それ以外の※の文は残す。"""
+    return _CAUTION_SENTENCE_RE.sub(
+        lambda m: "" if _CAUTION_WORDS_RE.search(m.group(0)) else m.group(0), text)
+
+
 def _excerpt(text, limit=80):
     if not text:
         return ""
+    text = _strip_caution(text)
     text = re.sub(r"\s+", " ", text).strip()
     return text[:limit] + "…" if len(text) > limit else text
 
