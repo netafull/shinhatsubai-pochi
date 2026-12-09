@@ -1,8 +1,8 @@
 {
  "pages": {
   "/": {
-   "hash": "1ac94c0ed8d80ad2",
-   "lastmod": "2026-12-09"
+   "hash": "02a7101ab0300195",
+   "lastmod": "2026-12-10"
   },
   "/chain/cafe-komeda/": {
    "hash": "b040b31fe00fed0c",
@@ -105,8 +105,8 @@
    "lastmod": "2026-11-04"
   },
   "/chain/fastfood-matsunoya/": {
-   "hash": "8a2cc1224eb1d1c6",
-   "lastmod": "2026-12-02"
+   "hash": "d2b2175e967abdba",
+   "lastmod": "2026-12-10"
   },
   "/chain/fastfood-matsuya/": {
    "hash": "3a694ee7ea7efd3b",
@@ -141,8 +141,8 @@
    "lastmod": "2026-12-02"
   },
   "/chain/sushi-hamazushi/": {
-   "hash": "32793f99f7c7b812",
-   "lastmod": "2026-12-01"
+   "hash": "b9dfa714b3360539",
+   "lastmod": "2026-12-10"
   },
   "/chain/sushi-kappasushi/": {
    "hash": "7bb1092bfd2c0c37",
@@ -369,8 +369,8 @@
    "lastmod": "2026-11-03"
   },
   "/date/2026-11-04/": {
-   "hash": "3d4ce08ed7609e9d",
-   "lastmod": "2026-11-04"
+   "hash": "139345e4c67dc221",
+   "lastmod": "2026-12-10"
   },
   "/date/2026-11-05/": {
    "hash": "92e173bbce92be5f",
@@ -465,8 +465,8 @@
    "lastmod": "2026-12-09"
   },
   "/date/2026-12-09/": {
-   "hash": "9ad369e274765072",
-   "lastmod": "2026-12-09"
+   "hash": "d4b8a0b41c9fe165",
+   "lastmod": "2026-12-10"
   },
   "/date/2026-12-15/": {
    "hash": "afc9bb53de9a5bba",
@@ -497,12 +497,12 @@
    "lastmod": "2026-12-09"
   },
   "/genre/fastfood/": {
-   "hash": "a3c10c38b5d72ac4",
-   "lastmod": "2026-12-09"
+   "hash": "16a9fb2b16086eb3",
+   "lastmod": "2026-12-10"
   },
   "/genre/sushi/": {
-   "hash": "86b9083d4728123f",
-   "lastmod": "2026-12-09"
+   "hash": "4efb95bcdfeed525",
+   "lastmod": "2026-12-10"
   }
  },
  "version": 1
