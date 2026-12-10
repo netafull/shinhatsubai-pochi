@@ -1,37 +1,37 @@
 {
- "generated_at": "2026-12-10T08:00:32+09:00",
+ "generated_at": "2026-12-11T08:00:35+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "c83b49d",
-   "date": "2026-12-09T22:01:22Z"
+   "commit": "3aa5c18",
+   "date": "2026-12-10T22:01:34Z"
   },
   "fastfood-pochi": {
-   "commit": "2a0d305",
-   "date": "2026-12-09T22:43:39Z"
+   "commit": "cfabd78",
+   "date": "2026-12-10T22:41:48Z"
   },
   "cupmen-pochi": {
-   "commit": "2e8e2f0",
-   "date": "2026-12-09T22:29:10Z"
+   "commit": "95e70ca",
+   "date": "2026-12-10T22:20:56Z"
   },
   "cafe-pochi": {
-   "commit": "8c7aa0e",
-   "date": "2026-12-09T22:07:46Z"
+   "commit": "85a9dfe",
+   "date": "2026-12-10T22:07:29Z"
   },
   "sushi-pochi": {
-   "commit": "c852b06",
-   "date": "2026-12-09T22:11:37Z"
+   "commit": "a7bb96a",
+   "date": "2026-12-10T22:11:49Z"
   },
   "famires-pochi": {
-   "commit": "8cf6432",
-   "date": "2026-12-09T22:19:17Z"
+   "commit": "f95a3e4",
+   "date": "2026-12-10T22:19:16Z"
   }
  },
  "stats": {
   "conbini": {
    "site_name": "コンビニポチ",
-   "total": 2000,
-   "dated": 1939
+   "total": 2002,
+   "dated": 1941
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
@@ -50,12 +50,12 @@
   },
   "sushi": {
    "site_name": "回転寿司ポチ",
-   "total": 346,
-   "dated": 233
+   "total": 360,
+   "dated": 234
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 1131,
+   "total": 1158,
    "dated": 57
   }
  },
@@ -50223,6 +50223,26 @@
    "review_title": null
   },
   {
+   "site": "sushi",
+   "site_name": "回転寿司ポチ",
+   "site_url": "https://sushi.netaful.jp",
+   "chain": "uobei",
+   "chain_name": "魚べい",
+   "product_id": "5317",
+   "name": "骨付きチキンレッグ",
+   "category": "サイドメニュー",
+   "price": 495,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "通常店舗の税込価格です。店舗タイプ（都心型・超都心型）により価格が異なります",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-11",
+   "url": "https://sushi.netaful.jp/items/uobei-5317.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
    "site": "conbini",
    "site_name": "コンビニポチ",
    "site_url": "https://conbini.netaful.jp",
@@ -50368,6 +50388,26 @@
    "site_url": "https://conbini.netaful.jp",
    "chain": "seven",
    "chain_name": "セブンイレブン",
+   "product_id": "041414",
+   "name": "まぐろたたき丼",
+   "category": null,
+   "price": 861.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "赤身と脂身が合わさった濃厚なまぐろたたきの丼です。お好みで醤油、わさびをかけてお召し上がりください。",
+   "region_text": "甲信越、北陸",
+   "launch_date": "2026-12-15",
+   "url": "https://conbini.netaful.jp/items/seven-041414.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
    "product_id": "040480",
    "name": "オムそばめしおむすび",
    "category": null,
@@ -50479,6 +50519,26 @@
    "region_text": "北海道",
    "launch_date": "2026-12-15",
    "url": "https://conbini.netaful.jp/items/seven-042875.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
+   "product_id": "042880",
+   "name": "加賀屋監修　白だしの旨味　牛すき重",
+   "category": null,
+   "price": 818.64,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "加賀屋監修の白だしで煮た牛肉をメインに、車麩・長葱・白滝・小松菜・人参、様々な具材が楽しめるすき焼き弁当です。",
+   "region_text": "新潟県、北陸",
+   "launch_date": "2026-12-15",
+   "url": "https://conbini.netaful.jp/items/seven-042880.html",
    "review_url": null,
    "review_title": null
   },

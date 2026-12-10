@@ -3,8 +3,21 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-10T08:00:33+09:00",
+ "generated": "2026-12-11T08:00:35+09:00",
  "items": [
+  {
+   "id": "sushi:uobei-5317",
+   "title": "骨付きチキンレッグ",
+   "url": "https://sushi.netaful.jp/items/uobei-5317.html",
+   "date": "2026-12-11",
+   "note": "¥495",
+   "brand": "魚べい",
+   "image": null,
+   "image_link": null,
+   "source": "sushi",
+   "source_name": "回転寿司ポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/sozai.svg"
+  },
   {
    "id": "conbini:seven-051565",
    "title": "コク深ビーフシチュー　赤ワイン仕立て",
@@ -641,19 +654,6 @@
    "source": "conbini",
    "source_name": "コンビニポチ",
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/snack.svg"
-  },
-  {
-   "id": "conbini:familymart-0820455",
-   "title": "クラムチャウダー風スープパスタ",
-   "url": "https://conbini.netaful.jp/items/familymart-0820455.html",
-   "date": "2026-12-08",
-   "note": "¥550",
-   "brand": "ファミリーマート",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/pasta.svg"
   }
  ]
 }
