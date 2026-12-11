@@ -59,6 +59,7 @@ SERIES_SITES = (
     ("道の駅ポチ", "道の駅の駐車場・設備", "https://michinoeki.netaful.jp/"),
     ("ニュースポチ", "ブログの新着をまとめて", "https://news.netaful.jp/"),
     ("キャンペーンポチ", "チェーンのキャンペーン", "https://campaign.netaful.jp/"),
+    ("セールカレンダーポチ", "セールとお得な日", "https://sale.netaful.jp/"),
 )
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
