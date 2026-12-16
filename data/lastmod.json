@@ -1,8 +1,8 @@
 {
  "pages": {
   "/": {
-   "hash": "1dc43e6bcf786886",
-   "lastmod": "2026-12-16"
+   "hash": "bc116749811f6294",
+   "lastmod": "2026-12-17"
   },
   "/chain/cafe-komeda/": {
    "hash": "b040b31fe00fed0c",
@@ -145,8 +145,8 @@
    "lastmod": "2026-12-16"
   },
   "/chain/sushi-kappasushi/": {
-   "hash": "7bb1092bfd2c0c37",
-   "lastmod": "2026-11-26"
+   "hash": "04b6f3856bea1d3c",
+   "lastmod": "2026-12-17"
   },
   "/chain/sushi-sushiro/": {
    "hash": "7f273aa77c3e9f3c",
@@ -489,8 +489,8 @@
    "lastmod": "2026-12-16"
   },
   "/date/2026-12-17/": {
-   "hash": "766dbef3f59d8d2d",
-   "lastmod": "2026-12-16"
+   "hash": "f85eb10a4fab07d4",
+   "lastmod": "2026-12-17"
   },
   "/date/2026-12-18/": {
    "hash": "e710107445ca9982",
@@ -533,8 +533,8 @@
    "lastmod": "2026-12-16"
   },
   "/genre/sushi/": {
-   "hash": "63e5c35d040cfda5",
-   "lastmod": "2026-12-16"
+   "hash": "c2d08aaedf49d8d1",
+   "lastmod": "2026-12-17"
   }
  },
  "version": 1
