@@ -1,8 +1,8 @@
 {
  "pages": {
   "/": {
-   "hash": "bc116749811f6294",
-   "lastmod": "2026-12-17"
+   "hash": "bfbd088a15afa38b",
+   "lastmod": "2026-12-18"
   },
   "/chain/cafe-komeda/": {
    "hash": "b040b31fe00fed0c",
@@ -80,6 +80,10 @@
    "hash": "2483f19d7006f818",
    "lastmod": "2026-12-16"
   },
+  "/chain/fastfood-freshness/": {
+   "hash": "48332b09d89e5d0e",
+   "lastmod": "2026-12-18"
+  },
   "/chain/fastfood-hanamaru/": {
    "hash": "932f4d99edca5f39",
    "lastmod": "2026-12-03"
@@ -105,8 +109,8 @@
    "lastmod": "2026-11-04"
   },
   "/chain/fastfood-matsunoya/": {
-   "hash": "d2b2175e967abdba",
-   "lastmod": "2026-12-10"
+   "hash": "cef4afff8a518ebe",
+   "lastmod": "2026-12-18"
   },
   "/chain/fastfood-matsuya/": {
    "hash": "8e50a9a119817d95",
@@ -137,8 +141,8 @@
    "lastmod": "2026-11-26"
   },
   "/chain/fastfood-zetteria/": {
-   "hash": "e07fc51fc98dbc26",
-   "lastmod": "2026-12-02"
+   "hash": "29d867dc3a916bf4",
+   "lastmod": "2026-12-18"
   },
   "/chain/sushi-hamazushi/": {
    "hash": "12b6a1fdf11300b2",
@@ -153,8 +157,8 @@
    "lastmod": "2026-12-15"
   },
   "/chain/sushi-uobei/": {
-   "hash": "c4e233fce44dd51c",
-   "lastmod": "2026-12-11"
+   "hash": "e6203845ca0a6cc7",
+   "lastmod": "2026-12-18"
   },
   "/date/2026-05-20/": {
    "hash": "4ecacf9abd246455",
@@ -449,8 +453,8 @@
    "lastmod": "2026-12-16"
   },
   "/date/2026-12-02/": {
-   "hash": "9d8bb4c4e2681682",
-   "lastmod": "2026-12-07"
+   "hash": "54a4f6d081813edb",
+   "lastmod": "2026-12-18"
   },
   "/date/2026-12-03/": {
    "hash": "34da29b7aaf244a8",
@@ -485,16 +489,16 @@
    "lastmod": "2026-12-16"
   },
   "/date/2026-12-16/": {
-   "hash": "9356abb36dac1976",
-   "lastmod": "2026-12-16"
+   "hash": "2eb710e3aef74831",
+   "lastmod": "2026-12-18"
   },
   "/date/2026-12-17/": {
    "hash": "f85eb10a4fab07d4",
    "lastmod": "2026-12-17"
   },
   "/date/2026-12-18/": {
-   "hash": "e710107445ca9982",
-   "lastmod": "2026-12-16"
+   "hash": "6f2553379aa83ccd",
+   "lastmod": "2026-12-18"
   },
   "/date/2026-12-22/": {
    "hash": "be4c53cf982def55",
@@ -529,12 +533,12 @@
    "lastmod": "2026-12-16"
   },
   "/genre/fastfood/": {
-   "hash": "80eaa5adfa1c24a7",
-   "lastmod": "2026-12-16"
+   "hash": "9258095f7a6fe17b",
+   "lastmod": "2026-12-18"
   },
   "/genre/sushi/": {
-   "hash": "c2d08aaedf49d8d1",
-   "lastmod": "2026-12-17"
+   "hash": "e020b445a2523670",
+   "lastmod": "2026-12-18"
   }
  },
  "version": 1
