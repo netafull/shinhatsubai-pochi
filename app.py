@@ -38,7 +38,7 @@ SITE_URL = os.environ.get("SITE_URL", "https://shinhatsubai.netaful.jp").rstrip(
 GA4_ID = os.environ.get("GA4_ID", "")
 
 # 共通ページテンプレート・文言を最後に変えた日（sitemap.xml の lastmod の下限）
-PAGES_UPDATED = "2026-11-23"
+PAGES_UPDATED = "2026-12-17"
 
 # フッターの関連サイト（ポチシリーズ。新発売ポチ自身は載せない）
 SERIES_SITES = (
@@ -351,7 +351,8 @@ def _region_label(text):
 
 
 # カテゴリ名 -> アイコン（static/icons/cat/<slug>.svg）。サイトごとに同じ語の意味が違うため (site, category) で引く。
-# 未登録・カテゴリなしはアイコンを出さない（「その他」にはフォールバックしない）
+# 未登録カテゴリー・カテゴリーなしは商品名から推定し、それでも決まらなければ「その他」（other）にする
+# （2026-12-17。アイコンが空のカードと、ポチフルで色帯になる feed の item をなくすため）
 def _m(slug, *cats):
     return {c: slug for c in cats}
 
@@ -362,7 +363,7 @@ CATEGORY_ICONS = {
         **_m("sandwich", "サンド", "サンドイッチ・ロールパン・バーガー"), **_m("bread", "パン"),
         **_m("noodles", "そば・うどん・中華めん", "麺"), **_m("pasta", "パスタ"),
         **_m("sozai", "チルド惣菜", "ホットスナック・惣菜"), **_m("salad", "サラダ"),
-        **_m("soup", "スープ・グラタン・お好み焼き"), **_m("chukaman", "中華まん"),
+        **_m("soup", "スープ・グラタン・お好み焼き", "グラタン・ドリア"), **_m("chukaman", "中華まん"),
         **_m("sweets", "デザート", "スイーツ", "和菓子"), **_m("ice", "アイス", "アイスクリーム"),
         **_m("snack", "お菓子"), **_m("drink", "飲料", "コーヒー・フラッペ"), **_m("alcohol", "お酒"),
     },
@@ -397,23 +398,25 @@ GUESS_SITES = ("conbini", "fastfood", "sushi", "famires")
 
 
 def _category_icon(p):
-    """商品のカテゴリアイコン (slug, ラベル) を返す。なければ None。カップ麺サイトは全商品が対象。
+    """商品のカテゴリアイコン (slug, ラベル) を返す。必ず何かを返す。カップ麺サイトは全商品が対象。
 
-    カテゴリーがあればそれで引く。カテゴリーがない商品だけ、商品名から推定する（icon_guess.py）。
+    カテゴリーが対応表にあればそれで引く。カテゴリーがない・対応表にない（「期間限定メニュー」のような
+    汎用のカテゴリーを含む）商品は、商品名から推定する（icon_guess.py）。どれでも決まらなければ「その他」。
     """
     if p["site"] == "cupmen":
         return "cupnoodle", "カップ麺"
     cat = p.get("category")
     if cat:
         slug = CATEGORY_ICONS.get(p["site"], {}).get(cat)
-        return (slug, cat) if slug else None
+        if slug:
+            return slug, cat
     if p["site"] in GUESS_SITES:
         slug = guess_icon(p.get("name"), p["site"])
         if p["site"] == "famires" and slug == "ice":
             slug = "sweets"  # ファミレスの「アイス添え」等はデザートとして扱う（アイス単品の商品はない）
         if slug:
             return slug, ICON_LABELS[slug]
-    return None
+    return "other", ICON_LABELS["other"]
 
 
 def _product_card(p, show_date=False, show_region=False):

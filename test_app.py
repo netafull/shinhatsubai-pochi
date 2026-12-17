@@ -108,14 +108,24 @@ class CategoryIconTest(unittest.TestCase):
         p["category"] = None
         self.assertIn("/static/icons/cat/cupnoodle.svg", appmod._product_card(p))
 
-    def test_no_icon_without_category(self):
+    def test_fallback_icon_when_not_guessed(self):
+        # 推定できない商品も空にせず「その他」を出す（2026-12-17）
         p = self._sample("conbini")
         p["category"] = None
         p["name"] = "ロングタオル　ブラック"  # 名前から推定できない商品
-        self.assertNotIn("sh-cat-icon", appmod._product_card(p))
+        text = appmod._product_card(p)
+        self.assertIn("/static/icons/cat/other.svg", text)
+        self.assertIn('alt="その他"', text)
+        self.assertNotIn('<span class="ms-chip">その他</span>', text)
         p["category"] = "未登録カテゴリ"
-        p["name"] = "手巻おにぎり　鮭"  # カテゴリーがある商品は名前で推定しない
-        self.assertNotIn("sh-cat-icon", appmod._product_card(p))
+        p["name"] = "手巻おにぎり　鮭"  # 対応表にないカテゴリーは名前で推定する
+        self.assertIn("/static/icons/cat/onigiri.svg", appmod._product_card(p))
+        p["site"] = "cafe"  # 推定の対象外のサイトでも空にしない
+        self.assertIn("/static/icons/cat/other.svg", appmod._product_card(p))
+
+    def test_every_product_has_icon(self):
+        for p in appmod.STORE.products:
+            self.assertIn('class="sh-cat-icon"', appmod._product_card(p), p["name"])
 
     def test_guess_icon_from_name_when_no_category(self):
         p = self._sample("conbini")
@@ -148,6 +158,25 @@ class CategoryIconTest(unittest.TestCase):
             ("つぶあんぱん", "conbini", "bread"),
             ("ロールキャベツ", "conbini", "sozai"),
             ("蜜芋オレ ～種子島産安納芋使用～", "cafe", "drink"),
+            # 2026-12-17 追加（本番でアイコンが空だった商品）
+            ("手仕込大きいとん勝つカレー", "fastfood", "curry"),
+            ("かぼちゃと冬野菜スープカレー", "fastfood", "curry"),
+            ("4種のチーズカレーパン", "fastfood", "bread"),
+            ("カレーまん", "conbini", "chukaman"),
+            ("大盛カレーうどん", "conbini", "noodles"),
+            ("やみつき！ カレーシーチキン まぜうどん", "sushi", "noodles"),
+            ("濃厚デミたまチーズバーガ―", "conbini", "sandwich"),
+            ("豚玉あんかけ飯", "conbini", "bento"),
+            ("鹿児島名物　鶏飯（桜島どりむね肉使用）", "conbini", "bento"),
+            ("ブリトータコスミートサルサチーズ", "conbini", "sandwich"),
+            ("Uchi Café×Mrs. GREEN APPLE　ノエルフロマージュ", "conbini", "sweets"),
+            ("ノエルルージュ", "conbini", "sweets"),
+            ("徳島産業　クレームブリュレ", "conbini", "sweets"),
+            ("北海道いちごソフト", "conbini", "ice"),
+            ("ソフトフランス", "conbini", "bread"),
+            ("ホランディア　プレミアムノンアルコール", "conbini", "drink"),
+            ("ノンアルコールビール", "conbini", "drink"),
+            ("キャラメルバナナスプリット", "famires", "sweets"),
         ]
         for name, site, want in cases:
             self.assertEqual(appmod.guess_icon(name, site), want, name)
@@ -177,7 +206,7 @@ class CategoryIconTest(unittest.TestCase):
         p = self._sample("famires")
         p["category"] = None
         p["name"] = "ニラともやしのシャキシャキ焼き"
-        self.assertIsNone(appmod._category_icon(p))  # 決まらないものは出さない
+        self.assertEqual(appmod._category_icon(p)[0], "other")  # 決まらないものは「その他」
         for name in ("蜜いものパルフェ", "蜜いものザ・サンデー～紅天使使用"):  # 2026-11-23 規則に追加（オーナー判断）
             p["name"] = name
             self.assertEqual(appmod._category_icon(p)[0], "sweets", name)
@@ -527,9 +556,9 @@ class LastmodTest(unittest.TestCase):
     def test_lastmod_for_floor_and_ceiling(self):
         state = {"/a/": {"hash": "x", "lastmod": "2026-01-01"}, "/b/": {"hash": "x", "lastmod": "2099-01-01"},
                  "/c/": {"hash": "x", "lastmod": "2026-11-18"}}
-        today = datetime.date(2026, 12, 5)
+        today = datetime.date(2026, 12, 20)
         self.assertEqual(appmod.lastmod_for("/a/", state, today), appmod.PAGES_UPDATED)  # テンプレート変更日に引き上げ
-        self.assertEqual(appmod.lastmod_for("/b/", state, today), "2026-12-05")  # 未来にしない
+        self.assertEqual(appmod.lastmod_for("/b/", state, today), "2026-12-20")  # 未来にしない
         self.assertEqual(appmod.lastmod_for("/zzz/", state, today), appmod.PAGES_UPDATED)  # 状態に無い
         self.assertEqual(appmod.lastmod_for("/zzz/", None, today), appmod.PAGES_UPDATED)
 
@@ -638,7 +667,11 @@ class CategoryIconMappingTest(unittest.TestCase):
 
     def test_fastfood_without_category_is_guessed_from_name(self):
         self.assertEqual(self._icon("fastfood", None, "トムヤムクンらーめん"), "noodles")
-        self.assertIsNone(self._icon("fastfood", "おすすめ", "ガリマヨチキンバーガー"))  # 汎用カテゴリーは推定しない
+        # 対応表にない汎用カテゴリーも名前で推定する（2026-12-17。ココイチ「期間/数量限定メニュー」が空だった）
+        self.assertEqual(self._icon("fastfood", "期間/数量限定メニュー", "手仕込大きいとん勝つカレー"), "curry")
+        self.assertEqual(self._icon("fastfood", "おすすめ", "ガリマヨチキンバーガー"), "sandwich")
+        self.assertEqual(self._icon("conbini", "グラタン・ドリア", "3種きのこのマカロニグラタン"), "soup")
+        self.assertEqual(self._icon("famires", None, "冬デニセット"), "other")
 
 
 class CautionStripTest(unittest.TestCase):
