@@ -3,7 +3,7 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-18T08:00:37+09:00",
+ "generated": "2026-12-19T08:00:33+09:00",
  "items": [
   {
    "id": "conbini:ministop-054560",
@@ -552,6 +552,58 @@
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bento.svg"
   },
   {
+   "id": "famires:dennys-seasonal-menu-6d01b48520",
+   "title": "ミニ石窯パン または ミニライス",
+   "url": "https://famires.netaful.jp/items/dennys-seasonal-menu-6d01b48520.html",
+   "date": "2026-12-16",
+   "note": "¥176",
+   "brand": "デニーズ",
+   "image": null,
+   "image_link": null,
+   "source": "famires",
+   "source_name": "ファミレスポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bento.svg"
+  },
+  {
+   "id": "famires:dennys-seasonal-menu-35e7d3a62e",
+   "title": "前菜盛り合わせ",
+   "url": "https://famires.netaful.jp/items/dennys-seasonal-menu-35e7d3a62e.html",
+   "date": "2026-12-16",
+   "note": "¥1,078",
+   "brand": "デニーズ",
+   "image": null,
+   "image_link": null,
+   "source": "famires",
+   "source_name": "ファミレスポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/other.svg"
+  },
+  {
+   "id": "famires:dennys-seasonal-menu-b162d02ef4",
+   "title": "牛フィレ肉とグラフォアのロッシーニ風",
+   "url": "https://famires.netaful.jp/items/dennys-seasonal-menu-b162d02ef4.html",
+   "date": "2026-12-16",
+   "note": "¥3,080",
+   "brand": "デニーズ",
+   "image": null,
+   "image_link": null,
+   "source": "famires",
+   "source_name": "ファミレスポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/other.svg"
+  },
+  {
+   "id": "famires:dennys-seasonal-menu-4b07a9cb13",
+   "title": "牛フィレ肉とグラフォアのロッシーニ風＆前菜盛り合わせ",
+   "url": "https://famires.netaful.jp/items/dennys-seasonal-menu-4b07a9cb13.html",
+   "date": "2026-12-16",
+   "note": "¥3,916",
+   "brand": "デニーズ",
+   "image": null,
+   "image_link": null,
+   "source": "famires",
+   "source_name": "ファミレスポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/other.svg"
+  },
+  {
    "id": "fastfood:matsunoya-moriawase-mori_rosu_ooebi1_hp",
    "title": "ロースかつ＆有頭大海老フライ（1尾）定食",
    "url": "https://fastfood.netaful.jp/items/matsunoya-moriawase-mori_rosu_ooebi1_hp.html",
@@ -602,58 +654,6 @@
    "source": "fastfood",
    "source_name": "ファストフードポチ",
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/donburi.svg"
-  },
-  {
-   "id": "fastfood:mcdonalds-6520",
-   "title": "とろ～りオニオングラタン風グラコロ",
-   "url": "https://fastfood.netaful.jp/items/mcdonalds-6520.html",
-   "date": "2026-12-16",
-   "note": "¥510",
-   "brand": "マクドナルド",
-   "image": null,
-   "image_link": null,
-   "source": "fastfood",
-   "source_name": "ファストフードポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/burger.svg"
-  },
-  {
-   "id": "fastfood:zetteria-sweets050017",
-   "title": "シェーキ 苺",
-   "url": "https://fastfood.netaful.jp/items/zetteria-sweets050017.html",
-   "date": "2026-12-16",
-   "note": "¥250",
-   "brand": "ゼッテリア",
-   "image": null,
-   "image_link": null,
-   "source": "fastfood",
-   "source_name": "ファストフードポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/other.svg"
-  },
-  {
-   "id": "fastfood:zetteria-sweets050016",
-   "title": "苺シェーキ～レアチーズ仕立て～",
-   "url": "https://fastfood.netaful.jp/items/zetteria-sweets050016.html",
-   "date": "2026-12-16",
-   "note": "¥380",
-   "brand": "ゼッテリア",
-   "image": null,
-   "image_link": null,
-   "source": "fastfood",
-   "source_name": "ファストフードポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/other.svg"
-  },
-  {
-   "id": "fastfood:zetteria-sweets050015",
-   "title": "苺ツリーシェーキ～レアチーズ仕立て～",
-   "url": "https://fastfood.netaful.jp/items/zetteria-sweets050015.html",
-   "date": "2026-12-16",
-   "note": "¥420",
-   "brand": "ゼッテリア",
-   "image": null,
-   "image_link": null,
-   "source": "fastfood",
-   "source_name": "ファストフードポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/other.svg"
   }
  ]
 }
