@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-19T08:00:32+09:00",
+ "generated_at": "2026-12-20T08:00:30+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "f0ce577",
-   "date": "2026-12-18T22:03:21Z"
+   "commit": "2e10dc6",
+   "date": "2026-12-19T22:01:06Z"
   },
   "fastfood-pochi": {
-   "commit": "0c02e65",
-   "date": "2026-12-18T22:41:53Z"
+   "commit": "60ce1a5",
+   "date": "2026-12-19T22:41:58Z"
   },
   "cupmen-pochi": {
-   "commit": "38b8af2",
-   "date": "2026-12-18T22:20:53Z"
+   "commit": "6887ea2",
+   "date": "2026-12-19T22:20:53Z"
   },
   "cafe-pochi": {
-   "commit": "0a074c6",
-   "date": "2026-12-18T22:07:36Z"
+   "commit": "767c0ed",
+   "date": "2026-12-19T22:07:23Z"
   },
   "sushi-pochi": {
-   "commit": "0b0d5a8",
-   "date": "2026-12-18T22:11:09Z"
+   "commit": "5608643",
+   "date": "2026-12-19T22:20:55Z"
   },
   "famires-pochi": {
-   "commit": "0f4e5f9",
-   "date": "2026-12-18T22:19:18Z"
+   "commit": "eafa372",
+   "date": "2026-12-19T22:19:14Z"
   }
  },
  "stats": {
@@ -55,8 +55,8 @@
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 1228,
-   "dated": 69
+   "total": 1229,
+   "dated": 70
   }
  },
  "date_min": "2026-05-20",
@@ -55039,6 +55039,26 @@
    "region_text": null,
    "launch_date": "2026-12-18",
    "url": "https://sushi.netaful.jp/items/uobei-5294.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "limited_sweets-xmas_tiramisu2612",
+   "name": "クリスマスのティラミスケーキ",
+   "category": null,
+   "price": 649,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-19",
+   "url": "https://famires.netaful.jp/items/cocos-limited_sweets-xmas_tiramisu2612.html",
    "review_url": null,
    "review_title": null
   },
