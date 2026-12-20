@@ -1,37 +1,37 @@
 {
- "generated_at": "2026-12-20T08:00:30+09:00",
+ "generated_at": "2026-12-21T08:00:53+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "2e10dc6",
-   "date": "2026-12-19T22:01:06Z"
+   "commit": "947def4",
+   "date": "2026-12-20T22:01:51Z"
   },
   "fastfood-pochi": {
    "commit": "60ce1a5",
    "date": "2026-12-19T22:41:58Z"
   },
   "cupmen-pochi": {
-   "commit": "6887ea2",
-   "date": "2026-12-19T22:20:53Z"
+   "commit": "4f5f032",
+   "date": "2026-12-20T22:28:43Z"
   },
   "cafe-pochi": {
-   "commit": "767c0ed",
-   "date": "2026-12-19T22:07:23Z"
+   "commit": "620b4c2",
+   "date": "2026-12-20T22:07:22Z"
   },
   "sushi-pochi": {
-   "commit": "5608643",
-   "date": "2026-12-19T22:20:55Z"
+   "commit": "239efa8",
+   "date": "2026-12-20T22:11:07Z"
   },
   "famires-pochi": {
-   "commit": "eafa372",
-   "date": "2026-12-19T22:19:14Z"
+   "commit": "4cccb2c",
+   "date": "2026-12-20T22:19:13Z"
   }
  },
  "stats": {
   "conbini": {
    "site_name": "コンビニポチ",
-   "total": 2211,
-   "dated": 2148
+   "total": 2217,
+   "dated": 2154
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
@@ -40,8 +40,8 @@
   },
   "cupmen": {
    "site_name": "カップ麺ポチ",
-   "total": 73,
-   "dated": 60
+   "total": 76,
+   "dated": 63
   },
   "cafe": {
    "site_name": "カフェポチ",
@@ -55,7 +55,7 @@
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 1229,
+   "total": 1241,
    "dated": 70
   }
  },
@@ -53988,6 +53988,26 @@
    "site_url": "https://conbini.netaful.jp",
    "chain": "seven",
    "chain_name": "セブンイレブン",
+   "product_id": "054192",
+   "name": "バゲット　パストラミ＆クリームチーズ",
+   "category": null,
+   "price": 320.76,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "パストラミポークとクリームチーズを組み合わせた食べ進みの良いバゲットサンドです。",
+   "region_text": "宮城県、山形県、福島県、栃木県、群馬県、埼玉県、千葉県、東京都、神奈川県、東海、中国、四国",
+   "launch_date": "2026-12-16",
+   "url": "https://conbini.netaful.jp/items/seven-054192.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
    "product_id": "054194",
    "name": "バゲット　パストラミ＆クリームチーズ",
    "category": null,
@@ -55066,6 +55086,86 @@
    "site": "conbini",
    "site_name": "コンビニポチ",
    "site_url": "https://conbini.netaful.jp",
+   "chain": "seicomart",
+   "chain_name": "セイコーマート",
+   "product_id": "20261221_01",
+   "name": "ジーセブン　ピノノワール　プレミアムエディション",
+   "category": null,
+   "price": 1628,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "フレンチオーク樽で10カ月熟成。タンニンは控えめで、厚みのある味わい。複雑なアロマを楽しめます。",
+   "region_text": "北海道、茨城県・埼玉県",
+   "launch_date": "2026-12-21",
+   "url": "https://conbini.netaful.jp/items/seicomart-20261221_01.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cupmen",
+   "site_name": "カップ麺ポチ",
+   "site_url": "https://cupmen.netaful.jp",
+   "chain": "acecook",
+   "chain_name": "エースコック",
+   "product_id": "003477",
+   "name": "タテロング わかめ番長 にんにくしょうゆ味ラーメン",
+   "category": null,
+   "price": 298,
+   "price_max": null,
+   "price_tax": "excl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-21",
+   "url": "https://cupmen.netaful.jp/items/acecook-003477.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cupmen",
+   "site_name": "カップ麺ポチ",
+   "site_url": "https://cupmen.netaful.jp",
+   "chain": "myojo",
+   "chain_name": "明星食品",
+   "product_id": "14076",
+   "name": "明星 博多ラーメン和(かず)監修 バリカタ豚骨ラーメン",
+   "category": null,
+   "price": 358,
+   "price_max": null,
+   "price_tax": "excl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-21",
+   "url": "https://cupmen.netaful.jp/items/myojo-14076.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cupmen",
+   "site_name": "カップ麺ポチ",
+   "site_url": "https://cupmen.netaful.jp",
+   "chain": "nissin",
+   "chain_name": "日清食品",
+   "product_id": "14047",
+   "name": "タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン",
+   "category": null,
+   "price": 308,
+   "price_max": null,
+   "price_tax": "excl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-21",
+   "url": "https://cupmen.netaful.jp/items/nissin-14047.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
    "chain": "familymart",
    "chain_name": "ファミリーマート",
    "product_id": "1171136",
@@ -55279,6 +55379,26 @@
    "region_text": null,
    "launch_date": "2026-12-22",
    "url": "https://conbini.netaful.jp/items/familymart-1032642.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "familymart",
+   "chain_name": "ファミリーマート",
+   "product_id": "4748861",
+   "name": "メルティーキッスフロマージュフレーズ",
+   "category": "お菓子",
+   "price": 381,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "雪のようなくちどけのメルティーキッスです。優しいチーズの味わいと、甘酸っぱいストロベリーがとけ合うクリーミーな2層仕立てのチーズケーキのような味わいです。［ファミリーマート先行発売・数量限定］",
+   "region_text": null,
+   "launch_date": "2026-12-22",
+   "url": "https://conbini.netaful.jp/items/familymart-4748861.html",
    "review_url": null,
    "review_title": null
   },
@@ -56048,6 +56168,26 @@
    "site_url": "https://conbini.netaful.jp",
    "chain": "seven",
    "chain_name": "セブンイレブン",
+   "product_id": "042521",
+   "name": "ばらかき揚げ＆えび天弁当",
+   "category": null,
+   "price": 537.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "ばらかき揚げ（玉葱，人参，いか）、ちくわ磯辺天、海老天、金平ごぼう、千切紅生姜をフードパックに詰め合わせたお弁当です。",
+   "region_text": "福島県",
+   "launch_date": "2026-12-22",
+   "url": "https://conbini.netaful.jp/items/seven-042521.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
    "product_id": "041532",
    "name": "サラダ巻５巻",
    "category": null,
@@ -56059,6 +56199,26 @@
    "region_text": "東北、新潟県、北陸、九州",
    "launch_date": "2026-12-22",
    "url": "https://conbini.netaful.jp/items/seven-041532.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
+   "product_id": "042919",
+   "name": "サーモンチーズの寿司",
+   "category": null,
+   "price": 297,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "人気のサーモントラウトとチーズを組み合わせた、手軽に食べられるお寿司です",
+   "region_text": "北海道",
+   "launch_date": "2026-12-22",
+   "url": "https://conbini.netaful.jp/items/seven-042919.html",
    "review_url": null,
    "review_title": null
   },
@@ -56139,6 +56299,26 @@
    "region_text": "福岡県、佐賀県、熊本県、大分県、宮崎県、鹿児島県",
    "launch_date": "2026-12-22",
    "url": "https://conbini.netaful.jp/items/seven-043039.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
+   "product_id": "054190",
+   "name": "バゲットサンド　ロースハム＆レタス",
+   "category": null,
+   "price": 246.24,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "旨味の強いロースハムとシャキシャキレタスを組み合わせたバゲッドサンドです。コクのあるマヨネーズとからしマヨネーズの2種類を使用しています。",
+   "region_text": "中国、四国",
+   "launch_date": "2026-12-22",
+   "url": "https://conbini.netaful.jp/items/seven-054190.html",
    "review_url": null,
    "review_title": null
   },
