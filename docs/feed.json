@@ -3,8 +3,47 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-22T08:00:49+09:00",
+ "generated": "2026-12-23T08:00:38+09:00",
  "items": [
+  {
+   "id": "conbini:seven-043677",
+   "title": "チキン南蛮弁当",
+   "url": "https://conbini.netaful.jp/items/seven-043677.html",
+   "date": "2026-12-23",
+   "note": "¥732",
+   "brand": "セブンイレブン",
+   "image": null,
+   "image_link": null,
+   "source": "conbini",
+   "source_name": "コンビニポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bento.svg"
+  },
+  {
+   "id": "conbini:seven-054211",
+   "title": "濃厚デミたまチーズバーガ―",
+   "url": "https://conbini.netaful.jp/items/seven-054211.html",
+   "date": "2026-12-23",
+   "note": "¥429",
+   "brand": "セブンイレブン",
+   "image": null,
+   "image_link": null,
+   "source": "conbini",
+   "source_name": "コンビニポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/sandwich.svg"
+  },
+  {
+   "id": "conbini:seven-042935",
+   "title": "直巻おむすび　梅かつお",
+   "url": "https://conbini.netaful.jp/items/seven-042935.html",
+   "date": "2026-12-23",
+   "note": "¥203",
+   "brand": "セブンイレブン",
+   "image": null,
+   "image_link": null,
+   "source": "conbini",
+   "source_name": "コンビニポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/onigiri.svg"
+  },
   {
    "id": "conbini:dailyyamazaki-139177",
    "title": "かき揚げうどん",
@@ -615,45 +654,6 @@
    "source": "conbini",
    "source_name": "コンビニポチ",
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/snack.svg"
-  },
-  {
-   "id": "conbini:lawson-1535586",
-   "title": "ベストブロス　パチパチキャンディ　固めちゃったりしてみました！　メロンソーダ味",
-   "url": "https://conbini.netaful.jp/items/lawson-1535586.html",
-   "date": "2026-12-22",
-   "note": "¥140",
-   "brand": "ローソン",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/drink.svg"
-  },
-  {
-   "id": "conbini:lawson-1535594",
-   "title": "大海老天そば",
-   "url": "https://conbini.netaful.jp/items/lawson-1535594.html",
-   "date": "2026-12-22",
-   "note": "¥697",
-   "brand": "ローソン",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/noodles.svg"
-  },
-  {
-   "id": "conbini:lawson-1535580",
-   "title": "得パン　チーズマヨパン",
-   "url": "https://conbini.netaful.jp/items/lawson-1535580.html",
-   "date": "2026-12-22",
-   "note": "¥127",
-   "brand": "ローソン",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bread.svg"
   }
  ]
 }
