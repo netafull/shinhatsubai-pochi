@@ -78,11 +78,24 @@ jobs:
       - name: Commit and push
         run: |
           if [ -n "$(git status --porcelain docs data)" ]; then
+            today="$(TZ=Asia/Tokyo date +%Y-%m-%d)"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs data
-            git commit -m "Update data ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
-            git push
+            git commit -m "Update data ($today)"
+            if ! git push; then
+              # 同じ朝に2回起動され（2026-12-23 に実例）、先の実行が当日分を push 済みのときだけ正常終了にする。
+              # 自分の土台より後に入ったコミットが「当日の bot 更新」だけでなければ、従来どおり失敗にする。
+              git fetch --quiet origin "$GITHUB_REF"
+              ahead="$(git log --format='%an %s' HEAD~1..FETCH_HEAD)"
+              others="$(printf '%s\n' "$ahead" | grep -vxF "github-actions[bot] Update data ($today)" || true)"
+              if [ -n "$ahead" ] && [ -z "$others" ]; then
+                echo "::notice::当日の更新（Update data ($today)）が先に push 済みのため、重複実行としてスキップしました"
+                exit 0
+              fi
+              echo "::error::push に失敗しました。リモートに当日の更新以外のコミットがあるか、push 自体ができません"
+              exit 1
+            fi
           else
             echo "変更なし"
           fi
