@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-24T08:00:35+09:00",
+ "generated_at": "2026-12-25T08:00:39+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "8f97d6c",
-   "date": "2026-12-23T22:02:32Z"
+   "commit": "c6626a2",
+   "date": "2026-12-24T22:02:06Z"
   },
   "fastfood-pochi": {
-   "commit": "8a04ec7",
-   "date": "2026-12-23T22:43:13Z"
+   "commit": "c952b14",
+   "date": "2026-12-24T22:41:48Z"
   },
   "cupmen-pochi": {
-   "commit": "192c336",
-   "date": "2026-12-23T22:20:47Z"
+   "commit": "ed1b2a0",
+   "date": "2026-12-24T22:28:41Z"
   },
   "cafe-pochi": {
-   "commit": "5e7ab0c",
-   "date": "2026-12-23T22:21:37Z"
+   "commit": "fbefbe6",
+   "date": "2026-12-24T22:07:46Z"
   },
   "sushi-pochi": {
-   "commit": "e335f51",
-   "date": "2026-12-23T22:13:08Z"
+   "commit": "3718832",
+   "date": "2026-12-24T22:12:05Z"
   },
   "famires-pochi": {
-   "commit": "9db2499",
-   "date": "2026-12-23T22:19:25Z"
+   "commit": "1e02e2d",
+   "date": "2026-12-24T22:19:14Z"
   }
  },
  "stats": {
   "conbini": {
    "site_name": "コンビニポチ",
-   "total": 2266,
-   "dated": 2202
+   "total": 2268,
+   "dated": 2204
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
-   "total": 2060,
+   "total": 2061,
    "dated": 264
   },
   "cupmen": {
@@ -45,12 +45,12 @@
   },
   "cafe": {
    "site_name": "カフェポチ",
-   "total": 235,
+   "total": 255,
    "dated": 32
   },
   "sushi": {
    "site_name": "回転寿司ポチ",
-   "total": 660,
+   "total": 760,
    "dated": 295
   },
   "famires": {
@@ -58068,6 +58068,26 @@
    "site_url": "https://conbini.netaful.jp",
    "chain": "seven",
    "chain_name": "セブンイレブン",
+   "product_id": "303262",
+   "name": "もちっとリングシュガードーナツ３個入り",
+   "category": null,
+   "price": 289.44,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "もちっとした食感のドーナツの３個入りです。シュガーをまぶしたシンプルな仕立てです。",
+   "region_text": "福島県、群馬県、埼玉県、千葉県、東京都、神奈川県、北陸、岐阜県、愛知県、三重県、中国、四国",
+   "launch_date": "2026-12-29",
+   "url": "https://conbini.netaful.jp/items/seven-303262.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
    "product_id": "043069",
    "name": "やみつきにんにく醤油唐揚げ弁当",
    "category": null,
@@ -58139,6 +58159,26 @@
    "region_text": "沖縄",
    "launch_date": "2026-12-29",
    "url": "https://conbini.netaful.jp/items/seven-115749.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
+   "product_id": "092200",
+   "name": "山梨名物　かぼちゃのおほうとう",
+   "category": null,
+   "price": 645.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "山梨を代表する郷土食「おほうとう」です。かぼちゃが溶け込んだ味噌仕立ての汁に、国産小麦のもっちり平打ち麺を合わせました。",
+   "region_text": "山梨県、長野県",
+   "launch_date": "2026-12-29",
+   "url": "https://conbini.netaful.jp/items/seven-092200.html",
    "review_url": null,
    "review_title": null
   },

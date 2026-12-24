@@ -3,8 +3,21 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-24T08:00:36+09:00",
+ "generated": "2026-12-25T08:00:40+09:00",
  "items": [
+  {
+   "id": "conbini:seven-042944",
+   "title": "お出汁がしみ込む海老天とじ丼",
+   "url": "https://conbini.netaful.jp/items/seven-042944.html",
+   "date": "2026-12-25",
+   "note": "¥807",
+   "brand": "セブンイレブン",
+   "image": null,
+   "image_link": null,
+   "source": "conbini",
+   "source_name": "コンビニポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bento.svg"
+  },
   {
    "id": "conbini:seven-043677",
    "title": "チキン南蛮弁当",
@@ -641,19 +654,6 @@
    "source": "conbini",
    "source_name": "コンビニポチ",
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/pasta.svg"
-  },
-  {
-   "id": "conbini:familymart-1027013",
-   "title": "後入れつゆが決め手！だしつゆで食べるたこ焼き",
-   "url": "https://conbini.netaful.jp/items/familymart-1027013.html",
-   "date": "2026-12-22",
-   "note": "¥398",
-   "brand": "ファミリーマート",
-   "image": null,
-   "image_link": null,
-   "source": "conbini",
-   "source_name": "コンビニポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/soup.svg"
   }
  ]
 }
