@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-26T08:00:34+09:00",
+ "generated_at": "2026-12-27T08:00:39+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "499b4b3",
-   "date": "2026-12-25T22:02:20Z"
+   "commit": "933bc28",
+   "date": "2026-12-26T22:01:47Z"
   },
   "fastfood-pochi": {
-   "commit": "c952b14",
-   "date": "2026-12-24T22:41:48Z"
+   "commit": "202ed56",
+   "date": "2026-12-25T23:10:44Z"
   },
   "cupmen-pochi": {
-   "commit": "cd9294b",
-   "date": "2026-12-25T22:20:45Z"
+   "commit": "6846b53",
+   "date": "2026-12-26T22:20:45Z"
   },
   "cafe-pochi": {
-   "commit": "16eb50b",
-   "date": "2026-12-25T22:08:15Z"
+   "commit": "9bdfe42",
+   "date": "2026-12-26T22:07:51Z"
   },
   "sushi-pochi": {
-   "commit": "dd0aaf2",
-   "date": "2026-12-25T22:11:34Z"
+   "commit": "63826ae",
+   "date": "2026-12-26T22:11:37Z"
   },
   "famires-pochi": {
-   "commit": "52f131c",
-   "date": "2026-12-25T22:19:19Z"
+   "commit": "8d18933",
+   "date": "2026-12-26T22:19:17Z"
   }
  },
  "stats": {
@@ -35,7 +35,7 @@
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
-   "total": 2061,
+   "total": 2073,
    "dated": 264
   },
   "cupmen": {
@@ -45,18 +45,18 @@
   },
   "cafe": {
    "site_name": "カフェポチ",
-   "total": 295,
+   "total": 315,
    "dated": 41
   },
   "sushi": {
    "site_name": "回転寿司ポチ",
-   "total": 853,
+   "total": 933,
    "dated": 305
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 1298,
-   "dated": 72
+   "total": 1304,
+   "dated": 76
   }
  },
  "date_min": "2026-05-20",
@@ -58319,6 +58319,86 @@
    "region_text": "東北、埼玉県、千葉県、東京都、神奈川県、新潟県、北陸、東海、近畿、鳥取県、島根県、岡山県、広島県、四国、沖縄",
    "launch_date": "2026-12-26",
    "url": "https://conbini.netaful.jp/items/seven-043024.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "gochisou2612-gochisou_fried_shrimp2612",
+   "name": "単品 有頭海老フライ",
+   "category": null,
+   "price": 440,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-26",
+   "url": "https://famires.netaful.jp/items/cocos-gochisou2612-gochisou_fried_shrimp2612.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "gochisou2612-gochisou_cutsteak2612",
+   "name": "有頭海老フライ＆カットステーキ130g",
+   "category": null,
+   "price": 1969,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-26",
+   "url": "https://famires.netaful.jp/items/cocos-gochisou2612-gochisou_cutsteak2612.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "gochisou2612-gochisou_beefstew_foilpack2612",
+   "name": "有頭海老フライ＆ビーフシチュー包み145g",
+   "category": null,
+   "price": 1639,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-26",
+   "url": "https://famires.netaful.jp/items/cocos-gochisou2612-gochisou_beefstew_foilpack2612.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "gochisou2612-gochisou_bhb2612",
+   "name": "有頭海老フライ＆ビーフハンバーグステーキ",
+   "category": null,
+   "price": 1529,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-26",
+   "url": "https://famires.netaful.jp/items/cocos-gochisou2612-gochisou_bhb2612.html",
    "review_url": null,
    "review_title": null
   },
