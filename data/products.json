@@ -1,57 +1,57 @@
 {
- "generated_at": "2026-12-27T08:00:39+09:00",
+ "generated_at": "2026-12-28T08:00:34+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "933bc28",
-   "date": "2026-12-26T22:01:47Z"
+   "commit": "8ecf585",
+   "date": "2026-12-27T22:02:22Z"
   },
   "fastfood-pochi": {
-   "commit": "202ed56",
-   "date": "2026-12-25T23:10:44Z"
+   "commit": "30c72fb",
+   "date": "2026-12-27T22:41:41Z"
   },
   "cupmen-pochi": {
-   "commit": "6846b53",
-   "date": "2026-12-26T22:20:45Z"
+   "commit": "8250965",
+   "date": "2026-12-27T22:20:50Z"
   },
   "cafe-pochi": {
-   "commit": "9bdfe42",
-   "date": "2026-12-26T22:07:51Z"
+   "commit": "44e9cce",
+   "date": "2026-12-27T22:09:51Z"
   },
   "sushi-pochi": {
-   "commit": "63826ae",
-   "date": "2026-12-26T22:11:37Z"
+   "commit": "80a2bd8",
+   "date": "2026-12-27T22:12:01Z"
   },
   "famires-pochi": {
-   "commit": "8d18933",
-   "date": "2026-12-26T22:19:17Z"
+   "commit": "4eb3ff9",
+   "date": "2026-12-27T22:19:31Z"
   }
  },
  "stats": {
   "conbini": {
    "site_name": "コンビニポチ",
-   "total": 2281,
-   "dated": 2217
+   "total": 2283,
+   "dated": 2219
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
-   "total": 2073,
-   "dated": 264
+   "total": 2078,
+   "dated": 269
   },
   "cupmen": {
    "site_name": "カップ麺ポチ",
-   "total": 77,
-   "dated": 64
+   "total": 78,
+   "dated": 65
   },
   "cafe": {
    "site_name": "カフェポチ",
-   "total": 315,
+   "total": 371,
    "dated": 41
   },
   "sushi": {
    "site_name": "回転寿司ポチ",
-   "total": 933,
-   "dated": 305
+   "total": 1013,
+   "dated": 308
   },
   "famires": {
    "site_name": "ファミレスポチ",
@@ -53979,8 +53979,8 @@
    "region_text": null,
    "launch_date": "2026-12-16",
    "url": "https://fastfood.netaful.jp/items/matsunoya-moriawase-mori_rosu_ooebi1_hp.html",
-   "review_url": null,
-   "review_title": null
+   "review_url": "https://netaful.jp/fast-food/0220675.html",
+   "review_title": "【松のや】「国産黒豚ロースかつ＆有頭大海老フライ1尾定食」塩で食べると脂が旨い！太い海老も味が濃い！"
   },
   {
    "site": "fastfood",
@@ -57488,6 +57488,26 @@
    "site_url": "https://conbini.netaful.jp",
    "chain": "seven",
    "chain_name": "セブンイレブン",
+   "product_id": "054209",
+   "name": "チーズバーガー",
+   "category": null,
+   "price": 291.6,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "香ばしく焼いたビーフパティとチェダーチーズを合わせたチーズバーガーです。",
+   "region_text": "沖縄",
+   "launch_date": "2026-12-23",
+   "url": "https://conbini.netaful.jp/items/seven-054209.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
    "product_id": "054211",
    "name": "濃厚デミたまチーズバーガ―",
    "category": null,
@@ -57599,8 +57619,8 @@
    "region_text": null,
    "launch_date": "2026-12-23",
    "url": "https://fastfood.netaful.jp/items/matsunoya-moriawase-mori_kurobuta_rosu_yuutouebi1_hp.html",
-   "review_url": null,
-   "review_title": null
+   "review_url": "https://netaful.jp/fast-food/0220675.html",
+   "review_title": "【松のや】「国産黒豚ロースかつ＆有頭大海老フライ1尾定食」塩で食べると脂が旨い！太い海老も味が濃い！"
   },
   {
    "site": "fastfood",
@@ -58288,6 +58308,26 @@
    "site_url": "https://conbini.netaful.jp",
    "chain": "seven",
    "chain_name": "セブンイレブン",
+   "product_id": "054207",
+   "name": "たっぷりホイップのフルーツサンド",
+   "category": null,
+   "price": 518.4,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "いちご・黄桃・白桃・パインの４種類の果物を使用し、マスカルポーネ入りホイップクリームをたっぷり入れたフルーツサンドです。",
+   "region_text": "九州",
+   "launch_date": "2026-12-26",
+   "url": "https://conbini.netaful.jp/items/seven-054207.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "seven",
+   "chain_name": "セブンイレブン",
    "product_id": "054208",
    "name": "たっぷりホイップのフルーツサンド",
    "category": null,
@@ -58599,6 +58639,186 @@
    "region_text": null,
    "launch_date": "2026-12-26",
    "url": "https://sushi.netaful.jp/items/sushiro-5466.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "cupmen",
+   "site_name": "カップ麺ポチ",
+   "site_url": "https://cupmen.netaful.jp",
+   "chain": "myojo",
+   "chain_name": "明星食品",
+   "product_id": "14077",
+   "name": "明星 一平ちゃん夜店の焼そば 大盛 紅白マヨ合戦",
+   "category": null,
+   "price": 368,
+   "price_max": null,
+   "price_tax": "excl",
+   "price_note": null,
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://cupmen.netaful.jp/items/myojo-14077.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "mcdonalds",
+   "chain_name": "マクドナルド",
+   "product_id": "6540",
+   "name": "シャカシャカポテト® ハッピーターン味シーズニング",
+   "category": "サイド",
+   "price": 50,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。「~」は最低価格表記。店舗・デリバリーで価格が異なる場合があります",
+   "description": "「ハッピーターン」の甘じょっぱいおいしさをマックフライポテト®に合うようオリジナルシーズニングで再現しました。",
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://fastfood.netaful.jp/items/mcdonalds-6540.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "mcdonalds",
+   "chain_name": "マクドナルド",
+   "product_id": "801856",
+   "name": "シャカシャカポテナゲ大",
+   "category": "サイド",
+   "price": 650,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。「~」は最低価格表記。店舗・デリバリーで価格が異なる場合があります",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://fastfood.netaful.jp/items/mcdonalds-801856.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "mcdonalds",
+   "chain_name": "マクドナルド",
+   "product_id": "801857",
+   "name": "シャカシャカポテナゲ特大",
+   "category": "サイド",
+   "price": 1030,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。「~」は最低価格表記。店舗・デリバリーで価格が異なる場合があります",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://fastfood.netaful.jp/items/mcdonalds-801857.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "mcdonalds",
+   "chain_name": "マクドナルド",
+   "product_id": "801859",
+   "name": "シーズニング2個で濃いめ！シャカシャカポテト® ハッピーターン味",
+   "category": "サイド",
+   "price": 500,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。「~」は最低価格表記。店舗・デリバリーで価格が異なる場合があります",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://fastfood.netaful.jp/items/mcdonalds-801859.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "fastfood",
+   "site_name": "ファストフードポチ",
+   "site_url": "https://fastfood.netaful.jp",
+   "chain": "mos",
+   "chain_name": "モスバーガー",
+   "product_id": "211307",
+   "name": "ボックスポテト ～ホワイト&ミートソース～",
+   "category": "サイドメニュー",
+   "price": 660,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "フレンチフライポテトにホワイトソースとミートソースをかけたボックスポテトです。",
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://fastfood.netaful.jp/items/mos-211307.html",
+   "review_url": "https://netaful.jp/neta-eat/0220311.html",
+   "review_title": "【モスバーガー】ホワイト＆ミートソースをかけた「ボックスポテト ～ホワイト＆ミートソース～」660円で期間限定発売（12/28から）"
+  },
+  {
+   "site": "sushi",
+   "site_name": "回転寿司ポチ",
+   "site_url": "https://sushi.netaful.jp",
+   "chain": "sushiro",
+   "chain_name": "スシロー",
+   "product_id": "5474",
+   "name": "デカえび天うどん",
+   "category": null,
+   "price": 450,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "巣本店（大阪府門真市）の価格です。店舗により異なります",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://sushi.netaful.jp/items/sushiro-5474.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "sushi",
+   "site_name": "回転寿司ポチ",
+   "site_url": "https://sushi.netaful.jp",
+   "chain": "sushiro",
+   "chain_name": "スシロー",
+   "product_id": "5476",
+   "name": "国産やわらかイカの唐揚げ",
+   "category": null,
+   "price": 310,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "巣本店（大阪府門真市）の価格です。店舗により異なります",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://sushi.netaful.jp/items/sushiro-5476.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "sushi",
+   "site_name": "回転寿司ポチ",
+   "site_url": "https://sushi.netaful.jp",
+   "chain": "sushiro",
+   "chain_name": "スシロー",
+   "product_id": "5473",
+   "name": "神戸牛ローストビーフにぎり",
+   "category": null,
+   "price": 360,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "巣本店（大阪府門真市）の価格です。店舗により異なります",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-28",
+   "url": "https://sushi.netaful.jp/items/sushiro-5473.html",
    "review_url": null,
    "review_title": null
   },

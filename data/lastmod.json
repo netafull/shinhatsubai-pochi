@@ -1,8 +1,8 @@
 {
  "pages": {
   "/": {
-   "hash": "8a6907bbf8d9eda2",
-   "lastmod": "2026-12-27"
+   "hash": "e7e1732202709996",
+   "lastmod": "2026-12-28"
   },
   "/chain/cafe-komeda/": {
    "hash": "b040b31fe00fed0c",
@@ -41,16 +41,16 @@
    "lastmod": "2026-12-21"
   },
   "/chain/conbini-seven/": {
-   "hash": "7478c33503380b45",
-   "lastmod": "2026-12-25"
+   "hash": "96cb06443163cccc",
+   "lastmod": "2026-12-28"
   },
   "/chain/cupmen-acecook/": {
    "hash": "96a48d9fd955281c",
    "lastmod": "2026-12-21"
   },
   "/chain/cupmen-myojo/": {
-   "hash": "461391c0f8ea6241",
-   "lastmod": "2026-12-21"
+   "hash": "a272583a8d62854f",
+   "lastmod": "2026-12-28"
   },
   "/chain/cupmen-nissin/": {
    "hash": "614f2268aa176581",
@@ -109,20 +109,20 @@
    "lastmod": "2026-11-04"
   },
   "/chain/fastfood-matsunoya/": {
-   "hash": "17ab1043a148597d",
-   "lastmod": "2026-12-24"
+   "hash": "f0ab6d1eceea6bbf",
+   "lastmod": "2026-12-28"
   },
   "/chain/fastfood-matsuya/": {
    "hash": "6a6ba8bf51227c7a",
    "lastmod": "2026-12-23"
   },
   "/chain/fastfood-mcdonalds/": {
-   "hash": "6f2cc08b4f8e195f",
-   "lastmod": "2026-12-19"
+   "hash": "8727a6eeb7936204",
+   "lastmod": "2026-12-28"
   },
   "/chain/fastfood-mos/": {
-   "hash": "9c59d96a9f103103",
-   "lastmod": "2026-11-11"
+   "hash": "14aabbcbfe656851",
+   "lastmod": "2026-12-28"
   },
   "/chain/fastfood-ootoya/": {
    "hash": "34fca3e3978df1dc",
@@ -153,8 +153,8 @@
    "lastmod": "2026-12-22"
   },
   "/chain/sushi-sushiro/": {
-   "hash": "ae3a9c2fbe13b791",
-   "lastmod": "2026-12-26"
+   "hash": "11be577cca2a14e0",
+   "lastmod": "2026-12-28"
   },
   "/chain/sushi-uobei/": {
    "hash": "e6203845ca0a6cc7",
@@ -489,8 +489,8 @@
    "lastmod": "2026-12-23"
   },
   "/date/2026-12-16/": {
-   "hash": "5c98c53062e1b1ac",
-   "lastmod": "2026-12-21"
+   "hash": "842afbdf9fd5e47d",
+   "lastmod": "2026-12-28"
   },
   "/date/2026-12-17/": {
    "hash": "f85eb10a4fab07d4",
@@ -513,16 +513,20 @@
    "lastmod": "2026-12-24"
   },
   "/date/2026-12-23/": {
-   "hash": "d9425cb7997c6faa",
-   "lastmod": "2026-12-24"
+   "hash": "39990a77e87a3026",
+   "lastmod": "2026-12-28"
   },
   "/date/2026-12-25/": {
    "hash": "ae40ba58610d971a",
    "lastmod": "2026-12-26"
   },
   "/date/2026-12-26/": {
-   "hash": "052314b117ba40e9",
-   "lastmod": "2026-12-27"
+   "hash": "4660894176085b6d",
+   "lastmod": "2026-12-28"
+  },
+  "/date/2026-12-28/": {
+   "hash": "ccf50ce7c7d0b70c",
+   "lastmod": "2026-12-28"
   },
   "/date/2026-12-29/": {
    "hash": "23ac0380acdabf16",
@@ -549,24 +553,24 @@
    "lastmod": "2026-12-26"
   },
   "/genre/conbini/": {
-   "hash": "340a2a661c8c0b81",
-   "lastmod": "2026-12-26"
+   "hash": "dc902a48ba124317",
+   "lastmod": "2026-12-28"
   },
   "/genre/cupmen/": {
-   "hash": "f232d7da9aac079d",
-   "lastmod": "2026-12-23"
+   "hash": "31bb80005913e4fd",
+   "lastmod": "2026-12-28"
   },
   "/genre/famires/": {
    "hash": "7a437f39f719ab07",
    "lastmod": "2026-12-27"
   },
   "/genre/fastfood/": {
-   "hash": "30fe4a8b8a906113",
-   "lastmod": "2026-12-24"
+   "hash": "f536b5b58f2e9d5e",
+   "lastmod": "2026-12-28"
   },
   "/genre/sushi/": {
-   "hash": "3c012fc7da03ecdc",
-   "lastmod": "2026-12-26"
+   "hash": "e1004b1cf5bbbc48",
+   "lastmod": "2026-12-28"
   }
  },
  "version": 1
