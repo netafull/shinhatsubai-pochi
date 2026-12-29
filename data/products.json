@@ -1,37 +1,37 @@
 {
- "generated_at": "2026-12-29T08:00:37+09:00",
+ "generated_at": "2026-12-30T08:00:50+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "cff3437",
-   "date": "2026-12-28T22:08:01Z"
+   "commit": "083be17",
+   "date": "2026-12-29T22:04:12Z"
   },
   "fastfood-pochi": {
-   "commit": "fd70580",
-   "date": "2026-12-28T22:41:24Z"
+   "commit": "6c00db0",
+   "date": "2026-12-29T22:41:32Z"
   },
   "cupmen-pochi": {
-   "commit": "9369ab6",
-   "date": "2026-12-28T22:20:46Z"
+   "commit": "47a1f12",
+   "date": "2026-12-29T22:22:15Z"
   },
   "cafe-pochi": {
-   "commit": "5eda31c",
-   "date": "2026-12-28T22:09:35Z"
+   "commit": "e86408c",
+   "date": "2026-12-29T22:23:28Z"
   },
   "sushi-pochi": {
-   "commit": "baf2fc9",
-   "date": "2026-12-28T22:11:52Z"
+   "commit": "afa9591",
+   "date": "2026-12-29T22:11:49Z"
   },
   "famires-pochi": {
-   "commit": "a6f694d",
-   "date": "2026-12-28T22:32:48Z"
+   "commit": "e700670",
+   "date": "2026-12-29T22:32:47Z"
   }
  },
  "stats": {
   "conbini": {
    "site_name": "コンビニポチ",
-   "total": 2314,
-   "dated": 2250
+   "total": 2318,
+   "dated": 2254
   },
   "fastfood": {
    "site_name": "ファストフードポチ",
@@ -40,17 +40,17 @@
   },
   "cupmen": {
    "site_name": "カップ麺ポチ",
-   "total": 78,
+   "total": 154,
    "dated": 65
   },
   "cafe": {
    "site_name": "カフェポチ",
-   "total": 402,
-   "dated": 41
+   "total": 442,
+   "dated": 38
   },
   "sushi": {
    "site_name": "回転寿司ポチ",
-   "total": 1092,
+   "total": 1158,
    "dated": 308
   },
   "famires": {
@@ -23328,46 +23328,6 @@
    "site_url": "https://cafe.netaful.jp",
    "chain": "starbucks",
    "chain_name": "スターバックス",
-   "product_id": "4524785644854",
-   "name": "アールグレイストロベリーシフォンケーキ",
-   "category": "フード",
-   "price": 520,
-   "price_max": null,
-   "price_tax": "incl",
-   "price_note": "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
-   "description": null,
-   "region_text": null,
-   "launch_date": "2026-11-02",
-   "url": "https://cafe.netaful.jp/items/starbucks-4524785644854.html",
-   "review_url": null,
-   "review_title": null
-  },
-  {
-   "site": "cafe",
-   "site_name": "カフェポチ",
-   "site_url": "https://cafe.netaful.jp",
-   "chain": "starbucks",
-   "chain_name": "スターバックス",
-   "product_id": "4524785651944",
-   "name": "アールグレイストロベリースコーン",
-   "category": "フード",
-   "price": 290,
-   "price_max": null,
-   "price_tax": "incl",
-   "price_note": "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
-   "description": null,
-   "region_text": null,
-   "launch_date": "2026-11-02",
-   "url": "https://cafe.netaful.jp/items/starbucks-4524785651944.html",
-   "review_url": null,
-   "review_title": null
-  },
-  {
-   "site": "cafe",
-   "site_name": "カフェポチ",
-   "site_url": "https://cafe.netaful.jp",
-   "chain": "starbucks",
-   "chain_name": "スターバックス",
    "product_id": "4524785608849",
    "name": "コルネッティ",
    "category": "フード",
@@ -23459,26 +23419,6 @@
    "region_text": null,
    "launch_date": "2026-11-02",
    "url": "https://cafe.netaful.jp/items/starbucks-4524785657342.html",
-   "review_url": null,
-   "review_title": null
-  },
-  {
-   "site": "cafe",
-   "site_name": "カフェポチ",
-   "site_url": "https://cafe.netaful.jp",
-   "chain": "starbucks",
-   "chain_name": "スターバックス",
-   "product_id": "4524785651937",
-   "name": "ロイヤルミルクティードーナツ",
-   "category": "フード",
-   "price": 310,
-   "price_max": null,
-   "price_tax": "incl",
-   "price_note": "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
-   "description": null,
-   "region_text": null,
-   "launch_date": "2026-11-02",
-   "url": "https://cafe.netaful.jp/items/starbucks-4524785651937.html",
    "review_url": null,
    "review_title": null
   },
@@ -58939,6 +58879,86 @@
    "region_text": "※沖縄地域のローソンではお取り扱いしておりません。",
    "launch_date": "2026-12-29",
    "url": "https://conbini.netaful.jp/items/lawson-1535898.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "ministop",
+   "chain_name": "ミニストップ",
+   "product_id": "054706",
+   "name": "ねぎとろ中巻(1巻増)",
+   "category": "お寿司",
+   "price": 537.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "天然まぐろを使用したねぎとろ中巻を1巻増量しました。酢飯に敷いた小ねぎの食感と風味が、まぐろ本来の脂の旨みを引き立てます。",
+   "region_text": "全国",
+   "launch_date": "2026-12-29",
+   "url": "https://conbini.netaful.jp/items/ministop-054706.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "ministop",
+   "chain_name": "ミニストップ",
+   "product_id": "054709",
+   "name": "アップルスイートポテトパイ",
+   "category": "パン",
+   "price": 170.64,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "アップルフィリングとスイートポテトフィリングをパイ生地で包み、四角形に焼き上げました。",
+   "region_text": "全国※東海、近畿、四国は12月30日、九州は12月31日",
+   "launch_date": "2026-12-29",
+   "url": "https://conbini.netaful.jp/items/ministop-054709.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "ministop",
+   "chain_name": "ミニストップ",
+   "product_id": "054708",
+   "name": "ミックスサンド",
+   "category": "サンドイッチ・ロールパン・バーガー",
+   "price": 321.84,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "たまごとハム、ツナサラダを組み合わせたサンドイッチです。すりおろし野菜ソースにアンチョビソースを加え、コクのある味わいに仕上げました。",
+   "region_text": "全国",
+   "launch_date": "2026-12-29",
+   "url": "https://conbini.netaful.jp/items/ministop-054708.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "conbini",
+   "site_name": "コンビニポチ",
+   "site_url": "https://conbini.netaful.jp",
+   "chain": "ministop",
+   "chain_name": "ミニストップ",
+   "product_id": "054707",
+   "name": "焼鯖押寿司5貫",
+   "category": "お寿司",
+   "price": 599.4,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": null,
+   "description": "ほどよく脂ののった焼鯖押寿司です。漁獲時期や漁獲サイズにこだわって厳選したノルウェー産のタイセイヨウサバを使用しています。",
+   "region_text": "全国",
+   "launch_date": "2026-12-29",
+   "url": "https://conbini.netaful.jp/items/ministop-054707.html",
    "review_url": null,
    "review_title": null
   },
