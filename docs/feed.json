@@ -3,7 +3,7 @@
  "site": "shinhatsubai",
  "site_name": "新発売ポチ",
  "site_url": "https://shinhatsubai.netaful.jp/",
- "generated": "2026-12-30T08:00:50+09:00",
+ "generated": "2026-12-31T08:00:37+09:00",
  "items": [
   {
    "id": "conbini:seven-052835",
@@ -82,6 +82,45 @@
    "source": "conbini",
    "source_name": "コンビニポチ",
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/noodles.svg"
+  },
+  {
+   "id": "famires:cocos-monthly01-double_seafood_pasta_monthly2701",
+   "title": "うに 2 倍！濃厚うにの贅沢クリームパスタ",
+   "url": "https://famires.netaful.jp/items/cocos-monthly01-double_seafood_pasta_monthly2701.html",
+   "date": "2026-12-30",
+   "note": "¥2,079",
+   "brand": "ココス",
+   "image": null,
+   "image_link": null,
+   "source": "famires",
+   "source_name": "ファミレスポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/pasta.svg"
+  },
+  {
+   "id": "famires:cocos-monthly01-seafood_pasta_monthly2701",
+   "title": "濃厚うにの贅沢クリームパスタ",
+   "url": "https://famires.netaful.jp/items/cocos-monthly01-seafood_pasta_monthly2701.html",
+   "date": "2026-12-30",
+   "note": "¥1,419",
+   "brand": "ココス",
+   "image": null,
+   "image_link": null,
+   "source": "famires",
+   "source_name": "ファミレスポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/pasta.svg"
+  },
+  {
+   "id": "famires:cocos-monthly01-seafood_ricebowl_monthly2701",
+   "title": "濃厚うに丼",
+   "url": "https://famires.netaful.jp/items/cocos-monthly01-seafood_ricebowl_monthly2701.html",
+   "date": "2026-12-30",
+   "note": "¥2,229",
+   "brand": "ココス",
+   "image": null,
+   "image_link": null,
+   "source": "famires",
+   "source_name": "ファミレスポチ",
+   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/bento.svg"
   },
   {
    "id": "conbini:familymart-4724650",
@@ -615,19 +654,6 @@
    "source": "sushi",
    "source_name": "回転寿司ポチ",
    "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/sozai.svg"
-  },
-  {
-   "id": "sushi:sushiro-5473",
-   "title": "神戸牛ローストビーフにぎり",
-   "url": "https://sushi.netaful.jp/items/sushiro-5473.html",
-   "date": "2026-12-28",
-   "note": "¥360",
-   "brand": "スシロー",
-   "image": null,
-   "image_link": null,
-   "source": "sushi",
-   "source_name": "回転寿司ポチ",
-   "icon": "https://shinhatsubai.netaful.jp/static/icons/cat/sushi.svg"
   }
  ]
 }

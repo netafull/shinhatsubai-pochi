@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-30T08:00:50+09:00",
+ "generated_at": "2026-12-31T08:00:36+09:00",
  "note": "データ源は sources 配下の6リポジトリ（読み取りのみ）。取り込み時点のコミットは sources を参照。",
  "sources": {
   "conbini-pochi": {
-   "commit": "083be17",
-   "date": "2026-12-29T22:04:12Z"
+   "commit": "86b112f",
+   "date": "2026-12-30T22:03:56Z"
   },
   "fastfood-pochi": {
-   "commit": "6c00db0",
-   "date": "2026-12-29T22:41:32Z"
+   "commit": "24b696c",
+   "date": "2026-12-30T22:43:13Z"
   },
   "cupmen-pochi": {
-   "commit": "47a1f12",
-   "date": "2026-12-29T22:22:15Z"
+   "commit": "8280e50",
+   "date": "2026-12-30T22:21:04Z"
   },
   "cafe-pochi": {
-   "commit": "e86408c",
-   "date": "2026-12-29T22:23:28Z"
+   "commit": "8bb1ae6",
+   "date": "2026-12-30T22:11:13Z"
   },
   "sushi-pochi": {
-   "commit": "afa9591",
-   "date": "2026-12-29T22:11:49Z"
+   "commit": "cc59282",
+   "date": "2026-12-30T22:11:24Z"
   },
   "famires-pochi": {
-   "commit": "e700670",
-   "date": "2026-12-29T22:32:47Z"
+   "commit": "872be1b",
+   "date": "2026-12-30T22:19:21Z"
   }
  },
  "stats": {
@@ -40,23 +40,23 @@
   },
   "cupmen": {
    "site_name": "カップ麺ポチ",
-   "total": 154,
+   "total": 163,
    "dated": 65
   },
   "cafe": {
    "site_name": "カフェポチ",
-   "total": 442,
-   "dated": 38
+   "total": 486,
+   "dated": 37
   },
   "sushi": {
    "site_name": "回転寿司ポチ",
-   "total": 1158,
+   "total": 1208,
    "dated": 308
   },
   "famires": {
    "site_name": "ファミレスポチ",
-   "total": 1304,
-   "dated": 76
+   "total": 1308,
+   "dated": 79
   }
  },
  "date_min": "2026-05-20",
@@ -23339,26 +23339,6 @@
    "region_text": null,
    "launch_date": "2026-11-02",
    "url": "https://cafe.netaful.jp/items/starbucks-4524785608849.html",
-   "review_url": null,
-   "review_title": null
-  },
-  {
-   "site": "cafe",
-   "site_name": "カフェポチ",
-   "site_url": "https://cafe.netaful.jp",
-   "chain": "starbucks",
-   "chain_name": "スターバックス",
-   "product_id": "4524785652897",
-   "name": "コルネッティ ストロベリー&ラズベリー",
-   "category": "フード",
-   "price": 540,
-   "price_max": null,
-   "price_tax": "incl",
-   "price_note": "公式サイトの新作一覧の表示(税込)。サイズや店内飲食・持ち帰りで異なります",
-   "description": null,
-   "region_text": null,
-   "launch_date": "2026-11-02",
-   "url": "https://cafe.netaful.jp/items/starbucks-4524785652897.html",
    "review_url": null,
    "review_title": null
   },
@@ -59539,6 +59519,66 @@
    "region_text": "北海道",
    "launch_date": "2026-12-30",
    "url": "https://conbini.netaful.jp/items/seven-092196.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "monthly01-double_seafood_pasta_monthly2701",
+   "name": "うに 2 倍！濃厚うにの贅沢クリームパスタ",
+   "category": null,
+   "price": 2079,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-30",
+   "url": "https://famires.netaful.jp/items/cocos-monthly01-double_seafood_pasta_monthly2701.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "monthly01-seafood_pasta_monthly2701",
+   "name": "濃厚うにの贅沢クリームパスタ",
+   "category": null,
+   "price": 1419,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-30",
+   "url": "https://famires.netaful.jp/items/cocos-monthly01-seafood_pasta_monthly2701.html",
+   "review_url": null,
+   "review_title": null
+  },
+  {
+   "site": "famires",
+   "site_name": "ファミレスポチ",
+   "site_url": "https://famires.netaful.jp",
+   "chain": "cocos",
+   "chain_name": "ココス",
+   "product_id": "monthly01-seafood_ricebowl_monthly2701",
+   "name": "濃厚うに丼",
+   "category": null,
+   "price": 2229,
+   "price_max": null,
+   "price_tax": "incl",
+   "price_note": "税込。税抜は公式サイトの表示",
+   "description": null,
+   "region_text": null,
+   "launch_date": "2026-12-30",
+   "url": "https://famires.netaful.jp/items/cocos-monthly01-seafood_ricebowl_monthly2701.html",
    "review_url": null,
    "review_title": null
   },
