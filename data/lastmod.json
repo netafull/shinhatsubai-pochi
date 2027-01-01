@@ -1,8 +1,8 @@
 {
  "pages": {
   "/": {
-   "hash": "bb19951710d627ad",
-   "lastmod": "2027-01-01"
+   "hash": "40de264f9a2b46da",
+   "lastmod": "2027-01-02"
   },
   "/chain/cafe-komeda/": {
    "hash": "b040b31fe00fed0c",
@@ -25,8 +25,8 @@
    "lastmod": "2027-01-01"
   },
   "/chain/conbini-familymart/": {
-   "hash": "5daf6e9ba18dccf1",
-   "lastmod": "2026-12-26"
+   "hash": "2b32c0d681246979",
+   "lastmod": "2027-01-02"
   },
   "/chain/conbini-lawson/": {
    "hash": "76a95059c771065b",
@@ -41,8 +41,8 @@
    "lastmod": "2026-12-21"
   },
   "/chain/conbini-seven/": {
-   "hash": "5d12d03a7dc9f5aa",
-   "lastmod": "2026-12-29"
+   "hash": "c480ab795f89d5d0",
+   "lastmod": "2027-01-02"
   },
   "/chain/cupmen-acecook/": {
    "hash": "96a48d9fd955281c",
@@ -540,13 +540,17 @@
    "hash": "3197a1f02952c79b",
    "lastmod": "2027-01-01"
   },
+  "/date/2027-01-02/": {
+   "hash": "38b6f376337a0447",
+   "lastmod": "2027-01-02"
+  },
   "/date/2027-01-04/": {
    "hash": "10aa7ddabec2a7f7",
    "lastmod": "2026-12-23"
   },
   "/date/2027-01-05/": {
-   "hash": "1deae5842504b358",
-   "lastmod": "2026-12-29"
+   "hash": "f0375949db7534d9",
+   "lastmod": "2027-01-02"
   },
   "/date/2027-01-06/": {
    "hash": "9efb2418fe387e16",
@@ -561,8 +565,8 @@
    "lastmod": "2026-12-31"
   },
   "/genre/conbini/": {
-   "hash": "10469e17c005e274",
-   "lastmod": "2027-01-01"
+   "hash": "f3816740903b9ceb",
+   "lastmod": "2027-01-02"
   },
   "/genre/cupmen/": {
    "hash": "31bb80005913e4fd",
